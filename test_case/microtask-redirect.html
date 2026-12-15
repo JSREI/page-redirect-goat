@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微任务中跳转</title>
+</head>
+<body>
+
+<h1>微任务中跳转</h1>
+<p>页面把跳转放进 <code>queueMicrotask</code> 回调。微任务在当前宏任务结束后立即执行，早于下一个定时器与渲染。</p>
+<p>这种跳转在 DevTools 中几乎看不到可暂停的时间窗口，需要靠调用栈或断点定位。</p>
+
+<script type="text/javascript">
+    // 用例：微任务中跳转
+    // 说明：跳转发生在微任务队列里，时机比 setTimeout 更早、更难观察。
+    // 逆向提示：对 location 写入下断点查看调用栈；注意 Promise.then 与 queueMicrotask 都属于微任务。
+    queueMicrotask(function () {
+        location.href = 'redirected.html?case=microtask';
+    });
+</script>
+</body>
+</html>

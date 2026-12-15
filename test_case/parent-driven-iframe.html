@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>父页面驱动 iframe 跳转</title>
+</head>
+<body>
+
+<h1>父页面驱动 iframe 跳转</h1>
+<p>本页面内嵌一个 iframe，但跳转代码在父页面上：父页先等待子页加载，再改写子页的 location。</p>
+<p>观察标签页地址栏不变，跳转发生在 iframe 内部。与“子页自我跳转”方向相反。</p>
+
+<iframe id="child-frame" src="iframe-passive-child.html" width="100%" height="220"
+        style="border: 1px solid #dadce0; border-radius: 6px;"></iframe>
+
+<script type="text/javascript">
+    // 用例：父页面驱动 iframe 跳转
+    // 说明：父页持有子框架的引用，在子页加载完成后主动改写其 location。
+    // 逆向提示：定位父页对 iframe.contentWindow / iframe.contentDocument.location 的访问。
+    setTimeout(function () {
+        var frame = document.getElementById('child-frame');
+        frame.contentWindow.location.href = 'redirected.html?case=parent-driven-iframe';
+    }, 1800);
+</script>
+</body>
+</html>

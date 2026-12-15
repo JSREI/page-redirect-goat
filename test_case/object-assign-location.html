@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object.assign 批量写入 location</title>
+</head>
+<body>
+
+<h1>Object.assign 批量写入 location</h1>
+<p>页面用 <code>Object.assign(location, { href: ... })</code> 一次性写入属性，其中 href 的 setter 被触发后完成跳转。</p>
+<p>赋值语句表面是在“合并对象”，没有任何直接的 location 写法。</p>
+
+<script type="text/javascript">
+    // 用例：Object.assign 批量写入 location
+    // 说明：通过 Object.assign 写入 href 属性，触发 location 的 setter 完成导航。
+    // 逆向提示：关注 Object.assign 的第一个参数是否为 location / window 者类导航对象。
+    setTimeout(function () {
+        Object.assign(location, { href: 'redirected.html?case=object-assign-location' });
+    }, 1200);
+</script>
+</body>
+</html>

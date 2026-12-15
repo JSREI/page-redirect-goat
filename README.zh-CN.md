@@ -24,7 +24,7 @@
 
 每个用例最终都会跳转到统一的 [重定向成功页](test_case/redirected.html)，页面上会显示来源用例，方便确认跳转是否真的触发。
 
-## 测试用例（共 55 个）
+## 测试用例（共 72 个）
 
 用例按技术分类，首页支持按分类筛选。
 
@@ -37,6 +37,9 @@
 | [headless 环境检测](test_case/headless-detect.html) | 仅在检测到自动化特征时跳转 |
 | [Referer 条件重定向](test_case/referrer-gate.html) | 仅当请求带 Referer 时跳转 |
 | [访问计数触发重定向](test_case/visit-counter.html) | 会话内第二次访问才跳转 |
+| [Cookie 标记触发跳转](test_case/cookie-flag.html) | 存在 cookie 标记时才跳转 |
+| [时间窗条件触发跳转](test_case/time-window.html) | 仅在偶数秒时间窗内跳转 |
+| [复合：条件 + 多重编码](test_case/compound-guard.html) | 条件 + 字符编码 + 延迟三层叠加 |
 
 ### 表单提交
 
@@ -54,6 +57,9 @@
 | [document.write 注入 Meta 刷新](test_case/document-write-meta.html) | 运行时写入 meta 标签，静态源码不可见 |
 | [顶层窗口重定向](test_case/top-location.html) | 通过 `top.location` 跳出 iframe |
 | [window.open 自我跳转](test_case/window-open.html) | 通过 `window.open(url, '_self')` 导航 |
+| [location 对象直接赋值](test_case/location-object.html) | 直接给全局 `location` 对象赋值 |
+| [document.location 别名](test_case/document-location.html) | 通过 `document.location` 别名导航 |
+| [完整属性链](test_case/full-property-chain.html) | 标准 `window.location.href`，夹杂在噪声中 |
 
 ### 时序控制
 
@@ -78,6 +84,11 @@
 | [requestIdleCallback 空闲时重定向](test_case/idle-callback.html) | 在浏览器空闲时段执行 |
 | [setInterval 反复跳转](test_case/setinterval-retry.html) | 每个周期重复一次尝试 |
 | [跳转地址从网络配置读取](test_case/config-driven.html) | 运行时拉取 JSON 配置后从字段取目标 |
+| [微任务中跳转](test_case/microtask-redirect.html) | 跳转在微任务队列中执行 |
+| [ES 模块顶层 await 后跳转](test_case/module-tla.html) | 模块脚本顶层 await 之后才跳转 |
+| [动态 import 执行跳转模块](test_case/dynamic-import.html) | 跳转逻辑位于动态导入的模块 |
+| [错误回调触发跳转](test_case/onerror-redirect.html) | 由全局错误处理器触发跳转 |
+| [未捕获拒绝触发跳转](test_case/unhandledrejection-redirect.html) | 由未处理的 Promise 拒绝触发 |
 
 ### 框架/上下文
 
@@ -90,6 +101,8 @@
 | [base href 改变相对路径解析](test_case/base-href.html) | 因 `<base>` 相对目标实际落在 `sub/` |
 | [window.name 传递跳转目标](test_case/window-name.html) | 目标通过 `window.name` 跨导航传递 |
 | [读取当前地址做条件判断](test_case/current-url-gate.html) | 仅当地址含 `go=1` 时才跳转 |
+| [父页面驱动 iframe 跳转](test_case/parent-driven-iframe.html) | 父页主动改写子 iframe 的 location |
+| [srcdoc 内嵌脚本跳出](test_case/srcdoc-escape.html) | 内联 `srcdoc` 脚本改写 `top.location` |
 
 ### 代码混淆
 
@@ -113,6 +126,8 @@
 | [JSON 内嵌跳转地址](test_case/json-state.html) | 目标存放在 `application/json` 数据块 |
 | [字符串反转还原目标地址](test_case/reversed-string.html) | 目标倒序存放，用 split/reverse/join 还原 |
 | [atob 解码 + location.assign](test_case/atob-only.html) | Base64 只承载 URL，解码后 `assign` |
+| [原始 setter 绕过属性代理](test_case/location-prototype-setter.html) | 替换 location 为代理后直接调用原始 setter |
+| [Object.assign 批量写入 location](test_case/object-assign-location.html) | `Object.assign(location, {href})` 触发 setter |
 
 ### 用户交互
 
@@ -121,6 +136,8 @@
 | [隐藏链接程序化点击](test_case/anchor-click.html) | JS 点击隐藏的 `<a>` 元素 |
 | [鼠标移动触发重定向](test_case/mousemove-event.html) | 首次 `mousemove` 时触发 |
 | [失焦事件触发重定向](test_case/blur-event.html) | 窗口失去焦点时触发 |
+| [标签页隐藏后跳转](test_case/visibilitychange-redirect.html) | 标签页变为隐藏时触发 |
+| [a 标签 target 属性替换](test_case/anchor-target-swap.html) | 改写 `a.target` 后自动点击链接 |
 
 ### 误报测试
 

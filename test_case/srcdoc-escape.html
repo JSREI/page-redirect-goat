@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>srcdoc 内嵌脚本跳出 iframe</title>
+</head>
+<body>
+
+<h1>srcdoc 内嵌脚本跳出 iframe</h1>
+<p>本页内嵌一个 <code>srcdoc</code> iframe，其内容是一段内联 HTML。srcdoc 脚本会改写顶层地址，把整个标签页带走。</p>
+<p>srcdoc 内容不在 Network 中单独请求，也不在独立文件里，只能从父页 srcdoc 属性中阅读。</p>
+
+<iframe id="srcdoc-frame"
+        srcdoc="&lt;script&gt;setTimeout(function(){top.location.href='redirected.html?case=srcdoc-escape';},1500);&lt;/script&gt;"
+        width="100%" height="200"
+        style="border: 1px solid #dadce0; border-radius: 6px;"></iframe>
+
+<script type="text/javascript">
+    // 用例：srcdoc 内嵌脚本跳出 iframe
+    // 说明：内联 srcdoc 中的脚本同源，可改写 top.location；代码只在父页属性里可见。
+    // 逆向提示：审查 iframe 的 srcdoc 属性内容，将其当作一段独立 HTML 展开分析。
+    document.body.insertAdjacentHTML('beforeend', '<p>本页父级源码中的 srcdoc 属性包含内联跳转逻辑。</p>');
+</script>
+</body>
+</html>

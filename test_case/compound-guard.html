@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复合：条件 + 多重编码</title>
+</head>
+<body>
+
+<h1>复合：条件 + 多重编码</h1>
+<p>本页同时叠加了三个障碍：环境条件判断、字符编码还原、延迟执行。任何一环没解开都看不到跳转。</p>
+<p>条件为：屏幕宽度不小于 200px（正常桌面环境成立）。代码里看不出明文目标。</p>
+
+<div id="result">正在检查条件……</div>
+
+<script type="text/javascript">
+    // 用例：复合：条件 + 多重编码
+    // 说明：单一手法叠加成复合障碍，模拟真实混淆代码中的多重防线。
+    // 逆向提示：先确认条件是否成立，再逐层还原编码，最后定位延迟跳转的赋值点。
+    (function () {
+        var el = document.getElementById('result');
+        var wide = window.screen.width >= 200;
+        if (!wide) {
+            if (el) el.textContent = '屏幕过窄，条件不成立，不跳转。';
+            return;
+        }
+        // 目标以 char code 形式存放
+        var codes = [114, 101, 100, 105, 114, 101, 99, 116, 101, 100, 46, 104, 116, 109, 108, 63, 99, 97, 115, 101, 61, 99, 111, 109, 112, 111, 117, 110, 100];
+        var url = String.fromCharCode.apply(null, codes);
+        if (el) el.textContent = '条件成立，编码已还原，即将跳转……';
+        setTimeout(function () {
+            location.href = url;
+        }, 1000);
+    })();
+</script>
+</body>
+</html>

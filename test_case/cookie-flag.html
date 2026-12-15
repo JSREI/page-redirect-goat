@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie 标记触发跳转</title>
+</head>
+<body>
+
+<h1>Cookie 标记触发跳转</h1>
+<p>页面先设置一个名为 pg_armed 的 cookie，然后检查它。第一次访问设置并停留；再次访问读到该 cookie 时才跳转。</p>
+<p>现象与 sessionStorage 计数类似，但状态存在 cookie 里，清空 cookie 才会重新从“不跳”开始。</p>
+
+<div id="result">正在检查 Cookie……</div>
+
+<script type="text/javascript">
+    // 用例：Cookie 标记触发跳转
+    // 说明：用 cookie 作为“已见过”的标记，第二次及以后的访问才跳转。
+    // 逆向提示：检查 document.cookie 的读写与存在性判断；清除 cookie 可复现首次行为。
+    (function () {
+        var el = document.getElementById('result');
+        var hasFlag = document.cookie.indexOf('pg_armed=1') !== -1;
+
+        if (hasFlag) {
+            if (el) el.textContent = '检测到 pg_armed cookie，即将跳转……';
+            setTimeout(function () {
+                location.href = 'redirected.html?case=cookie-flag';
+            }, 800);
+        } else {
+            document.cookie = 'pg_armed=1; path=/; max-age=3600';
+            if (el) el.textContent = '首次访问，已写入 pg_armed cookie，不跳转。刷新一次再看。';
+        }
+    })();
+</script>
+</body>
+</html>

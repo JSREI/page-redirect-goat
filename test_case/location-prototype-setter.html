@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原始 setter 调用绕过属性代理</title>
+</head>
+<body>
+
+<h1>原始 setter 调用绕过属性代理</h1>
+<p>页面先把全局 location 替换成一个代理对象（常用于让某些 Hook 拿到假数据），再从真身取原始 setter，用 <code>.call()</code> 直接调用它完成跳转。</p>
+<p>如果只 Hook 了被代理的路径，这次跳转不会出现在 Hook 记录里，但调用栈仍能指回来源。</p>
+
+<script type="text/javascript">
+    // 用例：原始 setter 调用绕过属性代理
+    // 说明：先记下 location 的原始 href setter，再把 window.location 换成一个代理，
+    //       最后直接用原始 setter 驱动的真身对象，绕开代理层。
+    // 逆向提示：hook 逻辑应保存并比对原始 descriptor；同时对导航事件（framenavigated / 导航请求）做兜底观测。
+    (function () {
+        var realLocation = window.location;
+        var hrefDescriptor = Object.getOwnPropertyDescriptor(realLocation, 'href');
+        var originalSet = hrefDescriptor.set;
+
+        // 用一个代理对象替换全局 location，代理只记录属性访问、不做真实导航
+        try {
+            Object.defineProperty(window, 'location', {
+                configurable: true,
+                get: function () {
+                    return {
+                        set href(v) { /* 代理层不执行真实跳转 */ },
+                        get href() { return realLocation.href; }
+                    };
+                }
+            });
+        } catch (e) {
+            // 部分环境不允许重定义 window.location，忽略即可
+        }
+
+        setTimeout(function () {
+            // 走原始 setter，绕过上面定义的代理
+            originalSet.call(realLocation, 'redirected.html?case=location-prototype-setter');
+        }, 1200);
+    })();
+</script>
+</body>
+</html>

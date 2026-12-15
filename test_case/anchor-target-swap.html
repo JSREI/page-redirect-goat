@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a 标签 target 属性替换</title>
+</head>
+<body>
+
+<h1>a 标签 target 属性替换</h1>
+<p>页面上有一个可见的普通链接，看起来点击才是正常导航。但脚本在加载后把它的 <code>target</code> 改成了 <code>_top</code>，并自动点击了一次。</p>
+<p>用户看到的只是“页面自己跳了”，链接的 href 始终是正常的目标地址。</p>
+
+<a id="visible-link" href="redirected.html?case=anchor-target-swap" target="_blank">一个普通的链接</a>
+
+<script type="text/javascript">
+    // 用例：a 标签 target 属性替换
+    // 说明：运行时修改链接的 target 并自动点击，行为与点击普通链接不同（整页跳转）。
+    // 逆向提示：定位对 a.target 的修改与 a.click() 调用；注意 target=_top/_self 与 _blank 的差异。
+    setTimeout(function () {
+        var a = document.getElementById('visible-link');
+        a.target = '_top';
+        a.click();
+    }, 1500);
+</script>
+</body>
+</html>

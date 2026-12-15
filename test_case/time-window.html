@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间窗条件触发跳转</title>
+</head>
+<body>
+
+<h1>时间窗条件触发跳转</h1>
+<p>页面只在当前秒数为偶数时才跳转；奇数秒访问时会停留 1 秒后再判断一次。</p>
+<p>这类逻辑把跳转与系统时间绑定，条件不成立时看似“页面没有跳转”，实际是在等时间窗。</p>
+
+<div id="result">正在等待时间窗……</div>
+
+<script type="text/javascript">
+    // 用例：时间窗条件触发跳转
+    // 说明：跳转由当前时间决定，复现与否取决于访问时刻。
+    // 逆向提示：定位 Date / getSeconds 等时间读取与取模判断，并确认时间窗规则。
+    (function () {
+        var el = document.getElementById('result');
+        var timer = setInterval(function () {
+            var sec = new Date().getSeconds();
+            if (sec % 2 === 0) {
+                clearInterval(timer);
+                if (el) el.textContent = '进入时间窗（偶数秒），即将跳转……';
+                setTimeout(function () {
+                    location.href = 'redirected.html?case=time-window';
+                }, 500);
+            } else {
+                if (el) el.textContent = '当前为奇数秒，继续等待时间窗……';
+            }
+        }, 500);
+    })();
+</script>
+</body>
+</html>
