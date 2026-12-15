@@ -179,15 +179,22 @@
             : String(value);
     }
 
+    // 按仓库名分别写入星数；拿不到真实值时隐藏星数段，绝不显示占位数字
     function applyStars(repos) {
-        if (!repos) return;
         var nodes = document.querySelectorAll('.repo-badge-star[data-repo]');
         Array.prototype.forEach.call(nodes, function (node) {
             var name = node.getAttribute('data-repo');
-            var value = repos[name];
-            if (typeof value !== 'number') return;
+            var value = repos ? repos[name] : undefined;
             var num = node.querySelector('span');
-            if (num) num.textContent = formatStars(value);
+            if (typeof value === 'number' && isFinite(value)) {
+                if (num) num.textContent = formatStars(value);
+                node.hidden = false;
+                node.removeAttribute('title');
+            } else {
+                if (num) num.textContent = '';
+                node.hidden = true;
+                node.setAttribute('title', '暂未取得该仓库的 Star 数（接口限流或离线），点击右侧图标可重试');
+            }
         });
     }
 
@@ -261,8 +268,10 @@
             } else if (staleRepos) {
                 // 全部请求失败：使用上次缓存（即使已过期）
                 applyStars(staleRepos);
+            } else {
+                // 无新数据也无旧缓存：隐藏星数，不展示任何占位数字
+                applyStars(null);
             }
-            // 既无新数据也无旧缓存时，保留 HTML 里的静态兜底值
         }
 
         names.forEach(function (name) {
@@ -281,10 +290,28 @@
     }
 
     /* ---------- 启动 ---------- */
+    function initStarRetry() {
+        // 星数未能获取时，点击徽标的星数区再试一次（不影响徽标本身的跳转链接）
+        Array.prototype.forEach.call(
+            document.querySelectorAll('.repo-badge'),
+            function (badge) {
+                var starNode = badge.querySelector('.repo-badge-star[data-repo]');
+                if (!starNode) return;
+                starNode.addEventListener('click', function (e) {
+                    if (!starNode.hidden) return; // 已有数值时保持正常跳转
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fetchStars();
+                });
+            }
+        );
+    }
+
     function boot() {
         initTheme();
         initCaseFilter();
         initNavHighlight();
+        initStarRetry();
         fetchStars();
     }
 

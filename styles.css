@@ -454,6 +454,11 @@ dl {
     font-variant-numeric: tabular-nums;
 }
 
+/* 星数未能获取时隐藏该段，避免展示错误或占位数字 */
+.repo-badge-star[hidden] {
+    display: none;
+}
+
 /* ---------- 首屏 ---------- */
 .hero {
     position: relative;
