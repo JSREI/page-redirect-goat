@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字符编码拼接 URL</title>
+</head>
+<body>
+
+<h1>字符编码拼接 URL</h1>
+<p>目标地址并不以明文形式出现在代码中，而是由一串字符编码还原后赋值给 location。</p>
+<p>尝试还原下面代码中的字符编码，或者 Hook String.fromCharCode 观察拼接结果。</p>
+
+<script type="text/javascript">
+    // 用例：字符编码拼接 URL
+    // 说明：用 String.fromCharCode 将目标地址编码成数字数组，隐藏明文 URL。
+    // 逆向提示：Hook String.fromCharCode，或直接还原数字数组得到地址。
+    var codes = [114, 101, 100, 105, 114, 101, 99, 116, 101, 100, 46, 104, 116, 109, 108, 63, 99, 97, 115, 101, 61, 99, 104, 97, 114, 45, 99, 111, 100, 101];
+    var url = String.fromCharCode.apply(null, codes);
+    location.href = url;
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长延迟重定向</title>
+</head>
+<body>
+
+<h1>长延迟重定向</h1>
+<p>本页面在 15 秒后才跳转。页面加载后看起来一切正常，快速抓包或短时观察很容易错过。</p>
+<p>练习对长延迟跳转的定位：确认定时器是否存在、延时参数是多少。</p>
+
+<div id="result">倒计时：15 秒</div>
+
+<script type="text/javascript">
+    // 用例：长延迟重定向
+    // 说明：延迟时间被故意拉长，常见的短时自动化观察窗口会漏掉这次跳转。
+    // 逆向提示：定位 setTimeout 的延时参数，并确认倒计时展示与实际跳转使用的是同一个计时。
+    (function () {
+        var remain = 15;
+        var el = document.getElementById('result');
+        var timer = setInterval(function () {
+            remain--;
+            if (el) el.textContent = '倒计时：' + remain + ' 秒';
+            if (remain <= 0) clearInterval(timer);
+        }, 1000);
+
+        setTimeout(function () {
+            location.href = 'redirected.html?case=long-delay';
+        }, 15000);
+    })();
+</script>
+</body>
+</html>

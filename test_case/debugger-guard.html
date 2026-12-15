@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>debugger 反调试重定向</title>
+</head>
+<body>
+
+<h1>debugger 反调试重定向</h1>
+<p>本页面在加载时插入 <code>debugger</code> 语句。若无调试器，语句被忽略；一旦你的调试器在该位置暂停或命中，跳转会被延迟或跳过——用 Stop 计时的方式可以观察差异。</p>
+<p>这是“调试器感知”类反调试的简化版，用于练习定位被 debugger 混淆的跳转时机。</p>
+
+<div id="result">计时中……</div>
+
+<script type="text/javascript">
+    // 用例：debugger 反调试重定向
+    // 说明：跳转逻辑本身正常，但中间插入 debugger 语句，干扰断点与单步调试。
+    // 逆向提示：在 DevTools 中禁用断点或使用“停用所有断点”，对比有/无调试器时的执行时机。
+    (function () {
+        var el = document.getElementById('result');
+        var start = Date.now();
+
+        setTimeout(function () {
+            debugger;
+            var elapsed = Date.now() - start;
+            if (el) el.textContent = 'debugger 之后，开始跳转（耗时 ' + elapsed + 'ms）';
+            setTimeout(function () {
+                location.href = 'redirected.html?case=debugger-guard';
+            }, 300);
+        }, 1000);
+    })();
+</script>
+</body>
+</html>

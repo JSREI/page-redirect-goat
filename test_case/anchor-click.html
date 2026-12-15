@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐藏链接程序化点击</title>
+</head>
+<body>
+
+<h1>隐藏链接程序化点击</h1>
+<p>页面上看不到任何可以点击的链接，2 秒后由 JavaScript 主动点击一个隐藏的 a 标签完成跳转。</p>
+<p>定位时注意查找 a.click() 或 dispatchEvent('click') 之类的调用。</p>
+
+<!-- 隐藏的跳转链接，用户不可见 -->
+<a id="jump-link" href="redirected.html?case=anchor-click" style="display: none;">跳转</a>
+
+<script type="text/javascript">
+    // 用例：隐藏链接程序化点击
+    // 说明：页面没有可见的跳转入口，由 JS 模拟点击隐藏的 a 标签触发导航。
+    // 逆向提示：搜索 click 调用，或对 anchor 的 href 属性设置下断点。
+    setTimeout(function () {
+        document.getElementById('jump-link').click();
+    }, 2000);
+</script>
+</body>
+</html>

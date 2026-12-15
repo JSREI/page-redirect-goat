@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字符串形式 setTimeout</title>
+</head>
+<body>
+
+<h1>字符串形式 setTimeout</h1>
+<p>本页面把跳转语句作为字符串传给 setTimeout，浏览器会在延迟后隐式执行这段代码。</p>
+<p>注意：这种写法不会产生普通的函数回调调用栈，定位方式与传函数的 setTimeout 不同。</p>
+
+<script type="text/javascript">
+    // 用例：字符串形式 setTimeout
+    // 说明：第一个参数是字符串时，浏览器会像 eval 一样执行它。
+    // 逆向提示：字符串形式的定时器在 Sources 中不是普通函数体，需要留意 setTimeout 的参数字符串。
+    setTimeout("location.href='redirected.html?case=string-timeout'", 2000);
+</script>
+</body>
+</html>

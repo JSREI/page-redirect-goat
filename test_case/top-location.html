@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶层窗口重定向</title>
+</head>
+<body>
+
+<h1>顶层窗口重定向</h1>
+<p>本页面会尝试修改顶层窗口（top）的地址完成跳转，这是 iframe 中脱离父页面的常见做法。</p>
+<p>直接打开本页面时 top 就是当前窗口；如果被嵌入 iframe，则会让父页面跳转。</p>
+
+<script type="text/javascript">
+    // 用例：顶层窗口重定向
+    // 说明：通过 top.location 跳出 iframe，跨域访问 top 失败时回退到当前窗口。
+    // 逆向提示：对 top/parent 的 location 访问是此处跳转的核心。
+    (function () {
+        var target = 'redirected.html?case=top-location';
+        try {
+            top.location.href = target;
+        } catch (e) {
+            // 跨域访问 top 被浏览器拒绝时，退回当前窗口跳转
+            location.href = target;
+        }
+    })();
+</script>
+</body>
+</html>

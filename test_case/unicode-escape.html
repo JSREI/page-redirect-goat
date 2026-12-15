@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unicode 转义字符串</title>
+</head>
+<body>
+
+<h1>Unicode 转义字符串</h1>
+<p>目标地址以 <code>\uNNNN</code> Unicode 转义形式书写。与十六进制转义类似，但形式不同，混淆器更常用。</p>
+<p>尝试在运行时或编辑器中还原字符串的真实内容。</p>
+
+<script type="text/javascript">
+    // 用例：Unicode 转义字符串
+    // 说明：URL 用 \uNNNN 转义书写，静态搜索明文无法命中。
+    // 逆向提示：查看字符串运行时值；注意与 \xNN 转义的区分。
+    var target = 'redirected.html?case=unicode-escape';
+    setTimeout(function () {
+        location.href = target;
+    }, 1200);
+</script>
+</body>
+</html>

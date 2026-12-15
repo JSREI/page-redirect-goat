@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方括号动态属性访问</title>
+</head>
+<body>
+
+<h1>方括号动态属性访问</h1>
+<p>页面通过拼接属性名、再用方括号访问的方式来赋值跳转地址，关键字被拆散。</p>
+<p>直接搜索 location.href 可能一无所获，需要关注方括号属性访问和字符串拼接。</p>
+
+<script type="text/javascript">
+    // 用例：方括号动态属性访问
+    // 说明：把 location 与 href 拆成多段字符串拼接，规避关键字静态搜索和简单 Hook。
+    // 逆向提示：Hook Object.prototype 上的属性访问无法直接奏效，建议断在赋值语句或跟踪字符串拼接。
+    var w = window;
+    var locKey = 'loc' + 'ation';
+    var hrefKey = 'hre' + 'f';
+    w[locKey][hrefKey] = 'redirected.html?case=bracket-notation';
+</script>
+</body>
+</html>

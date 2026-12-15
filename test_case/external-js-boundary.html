@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同源脚本边界外的重定向</title>
+</head>
+<body>
+
+<h1>同源脚本边界外的重定向</h1>
+<p>页面中没有直接写 location 赋值，也没有自身延迟执行的跳转。它只是引入了一个共享的外部脚本，并授予一个全局钩子。</p>
+<p>跳转由外部脚本在读到全局钩子后完成。定位时需要跨文件跟踪调用栈。</p>
+<div id="result">等待外部脚本……</div>
+
+<script type="text/javascript">
+    // 用例：同源脚本边界外的重定向
+    // 说明：页面只暴露一个全局回调，具体调度与跳转都在共享脚本里。
+    // 逆向提示：对 location.href 赋值下断点，顺着调用栈找到真正执行跳转的外部脚本位置。
+    window.__pgBoundaryTarget = 'redirected.html?case=script-boundary';
+    window.__pgBoundaryNotify = function (done) {
+        var el = document.getElementById('result');
+        if (el) {
+            el.textContent = done ? '外部脚本已接管，正在跳转……' : '外部脚本加载中……';
+        }
+    };
+</script>
+
+<script src="redirect-in-boundary-script.js"></script>
+</body>
+</html>

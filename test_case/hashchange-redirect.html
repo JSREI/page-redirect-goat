@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hashchange 间接触发重定向</title>
+</head>
+<body>
+
+<h1>hashchange 间接触发重定向</h1>
+<p>本页面先修改自己的 URL 片段（hash），再由 hashchange 事件监听器完成真正的跳转。</p>
+<p>修改 hash 的代码与跳转代码不在同一处，需要跟踪事件监听器才能找到跳转逻辑。</p>
+
+<script type="text/javascript">
+    // 用例：hashchange 间接触发重定向
+    // 说明：跳转动作藏在 hashchange 回调中，改 hash 的语句本身看起来人畜无害。
+    // 逆向提示：定位 addEventListener('hashchange') 的回调，或对 location.hash 赋值处下断点。
+    window.addEventListener('hashchange', function () {
+        if (location.hash === '#go') {
+            location.href = 'redirected.html?case=hashchange';
+        }
+    });
+
+    setTimeout(function () {
+        location.hash = '#go';
+    }, 1500);
+</script>
+</body>
+</html>

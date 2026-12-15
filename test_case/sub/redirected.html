@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>base href 目标页（sub 目录）</title>
+    <style>
+        body { font-family: sans-serif; max-width: 720px; margin: 40px auto; line-height: 1.7; color: #333; }
+        h1 { color: #1a73e8; }
+        .mono { font-family: Menlo, Consolas, monospace; background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<h1>base href 目标页（sub 目录）</h1>
+<p>你落在了一个 <strong>sub/</strong> 目录下的页面，而不是常见的 <span class="mono">test_case/redirected.html</span>。</p>
+<p>这说明来源页面受到了 <code>&lt;base href&gt;</code> 的影响，相对路径按 base 解析到了这里。</p>
+<p>当前地址：<span class="mono" id="url">-</span></p>
+
+<a href="../../index.html">返回用例列表</a>
+
+<script type="text/javascript">
+    document.getElementById('url').textContent = location.href;
+</script>
+</body>
+</html>

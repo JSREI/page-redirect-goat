@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragment 中携带跳转目标</title>
+</head>
+<body>
+
+<h1>Fragment 中携带跳转目标</h1>
+<p>本页面的跳转目标存放在 URL 的 <code>#</code> 片段中（例如 <code>hash-target.html#redirected.html?case=hash-target</code>），页面运行时读取片段并跳转。</p>
+<p>未携带片段时跳转到默认目标页。注意片段内容不会发到服务器，抓包时看不到完整目标。</p>
+
+<script type="text/javascript">
+    // 用例：Fragment 中携带跳转目标
+    // 说明：目标地址位于 hash 中，网络请求里不可见；页面通过 location.hash 取回并跳转。
+    // 逆向提示：定位 location.hash 的读取与 slice 截取，关注 hash 与 search 的区别。
+    (function () {
+        var target = location.hash.slice(1) || 'redirected.html?case=hash-target';
+        setTimeout(function () {
+            location.href = target;
+        }, 1000);
+    })();
+</script>
+</body>
+</html>

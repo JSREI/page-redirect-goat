@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>postMessage 间接触发重定向</title>
+</head>
+<body>
+
+<h1>postMessage 间接触发重定向</h1>
+<p>本页面先给自己发送一条 postMessage，由 message 事件监听器收到后完成跳转。</p>
+<p>跳转逻辑不在定时器里，也不在同一条执行链上，只靠静态搜索很容易漏掉。</p>
+
+<script type="text/javascript">
+    // 用例：postMessage 间接触发重定向
+    // 说明：跳转动作挂在 message 事件回调里，触发源是另一段代码发出的消息。
+    // 逆向提示：定位 addEventListener('message') 回调，并追踪 postMessage 的发送方与消息内容。
+    window.addEventListener('message', function (event) {
+        if (event.data === 'page-redirect-goat:go') {
+            location.href = 'redirected.html?case=postmessage';
+        }
+    });
+
+    setTimeout(function () {
+        window.postMessage('page-redirect-goat:go', '*');
+    }, 1200);
+</script>
+</body>
+</html>

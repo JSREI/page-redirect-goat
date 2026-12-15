@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>访问计数触发重定向</title>
+</head>
+<body>
+
+<h1>访问计数触发重定向</h1>
+<p>本页面在同一会话内只在第二次（含）以后访问时才跳转，第一次访问不跳转。</p>
+<p>刷新一次页面即可观察差异；定位时注意 sessionStorage / cookie 中的计数状态。</p>
+
+<div id="result">正在统计访问次数……</div>
+
+<script type="text/javascript">
+    // 用例：访问计数触发重定向
+    // 说明：跳转由会话内访问次数控制，首次访问看不出任何跳转逻辑。
+    // 逆向提示：定位 sessionStorage / localStorage / cookie 的读写与计数比较逻辑。
+    (function () {
+        var key = 'pg-visit-counter';
+        var count = parseInt(sessionStorage.getItem(key) || '0', 10) + 1;
+        sessionStorage.setItem(key, String(count));
+
+        var el = document.getElementById('result');
+        if (count >= 2) {
+            el.textContent = '第 ' + count + ' 次访问，触发跳转……';
+            setTimeout(function () {
+                location.href = 'redirected.html?case=visit-counter';
+            }, 800);
+        } else {
+            el.textContent = '第 1 次访问，不跳转。刷新一次再看。';
+        }
+    })();
+</script>
+</body>
+</html>

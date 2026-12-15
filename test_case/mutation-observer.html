@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MutationObserver 触发重定向</title>
+</head>
+<body>
+
+<h1>MutationObserver 触发重定向</h1>
+<p>页面先由一段代码修改 DOM，再由 MutationObserver 监听器读到这次变更后触发跳转。</p>
+<p>触发源是 DOM 变化，而不是定时器或事件，静态扫描非常容易漏掉。</p>
+
+<div id="result">正在等待 DOM 变化……</div>
+<div id="trigger-host"></div>
+
+<script type="text/javascript">
+    // 用例：MutationObserver 触发重定向
+    // 说明：跳转动作挂在 MutationObserver 回调里，由另一处 DOM 修改间接引发。
+    // 逆向提示：定位 new MutationObserver 的注册与 observe 目标，追踪触发变更的代码。
+    (function () {
+        var host = document.getElementById('trigger-host');
+        var observer = new MutationObserver(function (mutations) {
+            if (mutations.some(function (m) { return m.type === 'childList'; })) {
+                observer.disconnect();
+                document.getElementById('result').textContent = '检测到 DOM 变化，即将跳转……';
+                setTimeout(function () {
+                    location.href = 'redirected.html?case=mutation-observer';
+                }, 500);
+            }
+        });
+        observer.observe(host, { childList: true });
+
+        setTimeout(function () {
+            var span = document.createElement('span');
+            span.textContent = 'trigger';
+            host.appendChild(span);
+        }, 1200);
+    })();
+</script>
+</body>
+</html>

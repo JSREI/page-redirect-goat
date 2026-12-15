@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链式重定向 - 第二跳</title>
+</head>
+<body>
+
+<h1>链式重定向 - 第二跳</h1>
+<p>这是链式重定向的中间页面，1.5 秒后将跳转到最终目标页面。</p>
+
+<!-- 用例：多次链式重定向（中间页） -->
+<script type="text/javascript">
+    setTimeout(function () {
+        location.href = 'redirected.html?case=chain-redirect';
+    }, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多次链式重定向</title>
+</head>
+<body>
+
+<h1>多次链式重定向</h1>
+<p>本页面会先跳转到中间页面，中间页面再跳转到最终页面，形成两级跳转链路。</p>
+<p>尝试在 Network 面板中观察多次导航，或依次定位每一跳的跳转代码。</p>
+
+<script type="text/javascript">
+    // 用例：多次链式重定向
+    // 说明：第一跳指向中间页，真正的目标地址隐藏在第二跳中。
+    // 逆向提示：只分析当前页面无法得到最终目标，需要跟着跳转逐层定位。
+    setTimeout(function () {
+        location.href = 'chain-redirect-step2.html?case=chain-redirect-step1';
+    }, 1500);
+</script>
+</body>
+</html>

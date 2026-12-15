@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iframe 跳出到顶层（顶层页面）</title>
+</head>
+<body>
+
+<h1>iframe 跳出到顶层（顶层页面）</h1>
+<p>本页面内嵌一个同源 iframe，iframe 内部会改写顶层窗口地址，从而把整个标签页带到目标页。</p>
+<p>注意：顶层页面自身没有任何跳转代码，真正的跳转动作发生在内嵌页面里。</p>
+
+<iframe id="escape-frame" src="iframe-escape-child.html" width="100%" height="240"
+        style="border: 1px solid #dadce0; border-radius: 6px;"></iframe>
+
+<pre id="log"></pre>
+
+<script type="text/javascript">
+    // 用例：iframe 跳出到顶层（顶层页面）
+    // 说明：顶层页只负责承载 iframe，跳转由内嵌页面改写 top.location 完成。
+    // 逆向提示：定位时需要进入 iframe 上下文，不能只在顶层页面源码里找。
+    var logEl = document.getElementById('log');
+    logEl.textContent = '本页源码不含跳转语句，请查看内嵌页面源码。';
+</script>
+</body>
+</html>

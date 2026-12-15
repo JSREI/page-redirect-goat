@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>headless 环境检测重定向</title>
+</head>
+<body>
+
+<h1>headless 环境检测重定向</h1>
+<p>本页面会检测当前运行环境：如果是无头浏览器/自动化环境（<code>navigator.webdriver</code> 为真），立即跳到目标页；普通浏览器则停留在当前页。</p>
+<p>这类用例常被爬虫对抗使用，目的是让你在自动化工具里看不到真实页面内容，或反过来在人工浏览器里看不到跳转逻辑。</p>
+
+<div id="result">环境检测中……</div>
+
+<script type="text/javascript">
+    // 用例：headless 环境检测重定向
+    // 说明：根据自动化环境特征分支，只是“给自动化工具看的内容”不同。
+    // 逆向提示：定位 navigator.webdriver 等检测表达式，并让条件在调试环境中成立/不成立做对照。
+    (function () {
+        var isAutomation = navigator.webdriver ||
+            (window.chrome === undefined) ||
+            (/Headless/i.test(navigator.userAgent));
+
+        var el = document.getElementById('result');
+        if (isAutomation) {
+            el.textContent = '检测到自动化环境，即将跳转……';
+            setTimeout(function () {
+                location.href = 'redirected.html?case=headless-detect';
+            }, 1000);
+        } else {
+            el.textContent = '当前是正常浏览器环境，不跳转。';
+        }
+    })();
+</script>
+</body>
+</html>

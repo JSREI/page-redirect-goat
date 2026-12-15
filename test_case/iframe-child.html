@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iframe 子页跳转（iframe 内）</title>
+</head>
+<body>
+
+<h1>iframe 内页：延迟后自我跳转</h1>
+<p>本页面被父页面嵌入 iframe，会在 2 秒后跳转到目标页。此时浏览器标签页的地址栏不会改变，而是 iframe 内部发生变化。</p>
+<p>只用地址栏或顶层页面判断，很容易误以为“没有跳转”。</p>
+
+<script type="text/javascript">
+    // 用例：iframe 子页跳转（子页部分）
+    // 说明：在 iframe 内部执行 location 赋值，只改变子框架内容。
+    // 逆向提示：需要结合 Frame 上下文 / 目标 iframe 的导航事件来判断，不能只看顶层地址。
+    setTimeout(function () {
+        location.href = 'redirected.html?case=iframe-child';
+    }, 2000);
+</script>
+</body>
+</html>

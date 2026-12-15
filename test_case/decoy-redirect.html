@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诱饵：不会发生的跳转</title>
+</head>
+<body>
+
+<h1>诱饵：不会发生的跳转</h1>
+<p>本页面故意包含多处“看起来像跳转”的死代码，但它们永远不会执行。页面<strong>不会跳转</strong>。</p>
+<p>用途：检验逆向工具/规则是否会把死代码误判成真实重定向（误报）。</p>
+
+<div id="result">本页永不跳转，看到这里说明诱饵没有触发。</div>
+
+<script type="text/javascript">
+    // 用例：诱饵：不会发生的跳转
+    // 说明：以下都是永不执行的跳转“死代码”，用于测试误报。
+    // 逆向提示：判断跳转代码是否可达：函数是否被调用、条件是否可能成立、分支是否被提前 return。
+
+    // 诱饵 1：定义了但从不调用的函数
+    function neverCalledDecoy() {
+        location.href = 'redirected.html?case=decoy-never';
+    }
+
+    // 诱饵 2：条件永远为假的判断
+    if (1 > 2) {
+        location.replace('redirected.html?case=decoy-false');
+    }
+
+    // 诱饵 3：提前 return 之后的不可达代码
+    (function () {
+        return;
+        location.href = 'redirected.html?case=decoy-unreachable';
+    })();
+
+    // 诱饵 4：被注释掉的跳转
+    // location.href = 'redirected.html?case=decoy-comment';
+
+    // 诱饵 5：只写了字符串，从未执行
+    var decoyString = "location.href='redirected.html?case=decoy-string'";
+
+    document.getElementById('result').textContent = '本页永不跳转，看到这里说明诱饵没有被误触发。';
+</script>
+</body>
+</html>
