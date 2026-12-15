@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字符串反转还原目标地址</title>
+</head>
+<body>
+
+<h1>字符串反转还原目标地址</h1>
+<p>目标地址在源码中以倒序字符串存放，运行时用 split/reverse/join 反转后再跳转。</p>
+<p>直接搜索正向 URL 找不到，肉眼读倒序字符串也容易出错，需要还原反转结果。</p>
+
+<script type="text/javascript">
+    // 用例：字符串反转还原目标地址
+    // 说明：用字符串反转隐藏明文目标，混淆器常用这类逐字符变换。
+    // 逆向提示：观察 split('').reverse().join('') 的用法；还原时可先取出倒序串再反转。
+    var reversed = 'gnirts-desrever=esac?lmth.detcerider';
+    var target = reversed.split('').reverse().join('');
+    setTimeout(function () {
+        location.href = target;
+    }, 1200);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>atob 解码 + location.assign</title>
+</head>
+<body>
+
+<h1>atob 解码 + location.assign</h1>
+<p>页面用 atob 解码一段 Base64 得到目标地址，再通过 location.assign 完成跳转。Base64 里承载的只是 URL，不是可执行代码。</p>
+<p>注意与“Base64 + eval”区分：那种形态解码出的是 JS 语句并被执行，这种形态解码出的是纯地址。</p>
+
+<script type="text/javascript">
+    // 用例：atob 解码 + location.assign
+    // 说明：Base64 仅承担地址传输，跳转走 location.assign 而非 eval。
+    // 逆向提示：对 atob 下断点观察输出；解码结果应是 URL。另可 Hook location.assign 观察调用来源。
+    var encoded = 'cmVkaXJlY3RlZC5odG1sP2Nhc2U9YXRvYi1hc3NpZ24=';
+    var decoded = atob(encoded);
+    setTimeout(function () {
+        location.assign(decoded);
+    }, 1200);
+</script>
+</body>
+</html>

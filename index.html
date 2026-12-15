@@ -368,6 +368,76 @@
                     <p>页面含5处死代码跳转但永不执行，用于检验工具是否误报</p>
                     <a href="test_case/decoy-redirect.html" class="test-link" target="_blank">开始测试</a>
                 </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>Prototype方法被覆写绕过Hook</h3>
+                    <p>跳转前覆写String.prototype.concat，让依赖Hook原生方法的工具失效</p>
+                    <a href="test_case/prototype-override.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>getter劫持location</h3>
+                    <p>用自定义getter覆盖同名全局变量，表面像原生location实则读取自定义对象</p>
+                    <a href="test_case/getter-hijack.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>JSON内嵌跳转地址</h3>
+                    <p>目标藏在application/json数据块中，运行时解析取出后才跳转</p>
+                    <a href="test_case/json-state.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>字符串反转还原目标地址</h3>
+                    <p>目标以倒序字符串存放，运行时split/reverse/join还原后跳转</p>
+                    <a href="test_case/reversed-string.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>atob解码 + location.assign</h3>
+                    <p>Base64只承载URL，解码后用location.assign跳转，与Base64+eval形态区分</p>
+                    <a href="test_case/atob-only.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>setInterval反复跳转</h3>
+                    <p>周期性定时器反复尝试跳转，拦下一次仍会在下个周期再跳</p>
+                    <a href="test_case/setinterval-retry.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>跳转地址从网络配置读取</h3>
+                    <p>目标不在源码里，先拉取JSON配置再从next_url字段跳转</p>
+                    <a href="test_case/config-driven.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>window.name传递跳转目标</h3>
+                    <p>目标暂存window.name跨导航保留，中间页读出后继续跳转</p>
+                    <a href="test_case/window-name.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>读取当前地址做条件判断</h3>
+                    <p>当地址含go=1时才跳转，给地址追加参数即可让条件成立</p>
+                    <a href="test_case/current-url-gate.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="timing">
+                    <span class="test-tag">时序控制</span>
+                    <h3>静默跳转（不写历史记录）</h3>
+                    <p>连续replace跳转不在历史中留痕，后退也回不到中间页</p>
+                    <a href="test_case/silent-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
             </div>
         </div>
     </section>

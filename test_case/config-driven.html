@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跳转地址从网络配置读取</title>
+</head>
+<body>
+
+<h1>跳转地址从网络配置读取</h1>
+<p>页面先请求一份 JSON 配置，拿到其中的 next_url 后再跳转。目标地址完全不在源码里，只存在于运行时拉取的配置中。</p>
+<p>只分析 HTML 和 JS 源码无法得到目标；需要在 Network 面板中找到配置请求及其响应。</p>
+
+<div id="result">正在拉取配置……</div>
+
+<script type="text/javascript">
+    // 用例：跳转地址从网络配置读取
+    // 说明：目标来自异步获取的远程配置，是“配置驱动”跳转的典型形态。
+    // 逆向提示：在 Network 面板定位配置请求，检查响应 JSON；或对 fetch / XHR 下断点查看返回内容。
+    (function () {
+        // 使用 data URL 模拟一次配置请求，避免依赖外部网络
+        var configJson = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({
+            next_url: 'redirected.html?case=config-driven'
+        }));
+
+        fetch(configJson)
+            .then(function (res) { return res.json(); })
+            .then(function (cfg) {
+                document.getElementById('result').textContent = '配置已获取，即将跳转……';
+                setTimeout(function () {
+                    location.href = cfg.next_url;
+                }, 600);
+            })
+            .catch(function () {
+                document.getElementById('result').textContent = '配置拉取失败，不跳转。';
+            });
+    })();
+</script>
+</body>
+</html>

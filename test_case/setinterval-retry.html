@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setInterval 反复跳转</title>
+</head>
+<body>
+
+<h1>setInterval 反复跳转</h1>
+<p>页面启动一个 setInterval，每次触发都做一次跳转尝试。即使某次被拦下，也会在下一个周期再次尝试。</p>
+<p>这类写法会让临时的断点或拦截失效，需要移除定时器或直接在回调里定位。</p>
+
+<div id="result">第 0 次尝试</div>
+
+<script type="text/javascript">
+    // 用例：setInterval 反复跳转
+    // 说明：用周期性定时器反复触发跳转，制造“拦了又跳”的现象。
+    // 逆向提示：定位 setInterval 回调，或调用 clearInterval / 在回调内下断点。
+    (function () {
+        var attempts = 0;
+        var el = document.getElementById('result');
+        var timer = setInterval(function () {
+            attempts++;
+            if (el) el.textContent = '第 ' + attempts + ' 次尝试';
+            if (attempts >= 3) {
+                clearInterval(timer);
+                location.href = 'redirected.html?case=setinterval-retry';
+                return;
+            }
+        }, 700);
+    })();
+</script>
+</body>
+</html>
