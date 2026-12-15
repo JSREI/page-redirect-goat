@@ -3,24 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>base href 目标页（sub 目录）</title>
-    <style>
-        body { font-family: sans-serif; max-width: 720px; margin: 40px auto; line-height: 1.7; color: #333; }
-        h1 { color: #1a73e8; }
-        .mono { font-family: Menlo, Consolas, monospace; background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
-    </style>
+    <title>重定向成功 · base href 目标页</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('prg-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
-<body>
+<body class="success-page">
 
-<h1>base href 目标页（sub 目录）</h1>
-<p>你落在了一个 <strong>sub/</strong> 目录下的页面，而不是常见的 <span class="mono">test_case/redirected.html</span>。</p>
-<p>这说明来源页面受到了 <code>&lt;base href&gt;</code> 的影响，相对路径按 base 解析到了这里。</p>
-<p>当前地址：<span class="mono" id="url">-</span></p>
+<div class="success-shell">
+    <article class="success-card">
+        <span class="eyebrow success-eyebrow"><span class="dot"></span>重定向已触发 · sub 目录</span>
+        <h1>重定向成功</h1>
+        <p class="success-lead">
+            你落在了 <strong>sub/</strong> 目录下的页面，而不是常见的
+            <code>test_case/redirected.html</code>——说明来源页面受到了 <code>&lt;base href&gt;</code> 的影响。
+        </p>
 
-<a href="../../index.html">返回用例列表</a>
+        <dl class="success-dl">
+            <div>
+                <dt>来源用例</dt>
+                <dd id="case-name">未知</dd>
+            </div>
+            <div>
+                <dt>当前地址</dt>
+                <dd id="current-url">-</dd>
+            </div>
+            <div>
+                <dt>说明</dt>
+                <dd>相对路径按 &lt;base href="sub/"&gt; 解析</dd>
+            </div>
+        </dl>
+
+        <div class="success-actions">
+            <a class="btn btn-primary" href="../../index.html">返回用例列表</a>
+        </div>
+
+        <p class="success-note">
+            对比练习：<code>base-href.html</code> 的代码里写的是 <code>redirected.html</code>，
+            但最终落点由文档 base URL 决定。定位目标地址时必须把 base 因素算进去。
+        </p>
+    </article>
+</div>
 
 <script type="text/javascript">
-    document.getElementById('url').textContent = location.href;
+    const params = new URLSearchParams(location.search);
+    document.getElementById('case-name').textContent = params.get('case') || '未知';
+    document.getElementById('current-url').textContent = location.href.replace(location.origin, '');
 </script>
 </body>
 </html>
