@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>被动子页（被父页驱动跳转）</title>
+</head>
+<body>
+
+<h1>被动子页（被父页驱动跳转）</h1>
+<p>本页自身没有任何跳转代码，会被父页面改写 location 后跳走。</p>
+
+<script type="text/javascript">
+    // 用例：父页面驱动 iframe 跳转（子页部分）
+    // 说明：纯被动的子页，跳转动作全部在父页。
+    document.body.insertAdjacentHTML('beforeend', '<p>本页无跳转逻辑，等待父页驱动。</p>');
+</script>
+</body>
+</html>

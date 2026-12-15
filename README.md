@@ -24,7 +24,7 @@ Page redirects are common in real-world web apps — sometimes to protect resour
 
 Every case lands on a shared [redirect-success page](test_case/redirected.html) that shows which case you came from, so you can always tell whether a redirect actually fired.
 
-## Test cases (total: 55)
+## Test cases (total: 72)
 
 Cases are grouped by technique. The home page supports filtering by category.
 
@@ -37,6 +37,9 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [Headless detection](test_case/headless-detect.html) | Redirects only when automation features are detected |
 | [Referer gate](test_case/referrer-gate.html) | Redirects only when a Referer is present |
 | [Visit counter](test_case/visit-counter.html) | Redirects only on the second visit in a session |
+| [Cookie flag](test_case/cookie-flag.html) | Redirects only when a cookie marker is present |
+| [Time window](test_case/time-window.html) | Redirects only during an even-second window |
+| [Compound guard](test_case/compound-guard.html) | Condition + char-code + delay stacked |
 
 ### Form submission
 
@@ -54,6 +57,9 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [document.write meta refresh](test_case/document-write-meta.html) | Meta tag injected at runtime — invisible in static source |
 | [Top window redirect](test_case/top-location.html) | `top.location` to break out of an iframe |
 | [window.open self redirect](test_case/window-open.html) | Navigates via `window.open(url, '_self')` |
+| [location object assignment](test_case/location-object.html) | Assigns to the global `location` object itself |
+| [document.location alias](test_case/document-location.html) | Navigates via the `document.location` alias |
+| [Full property chain](test_case/full-property-chain.html) | Standard `window.location.href`, buried in noise |
 
 ### Timing / sequence
 
@@ -78,6 +84,11 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [requestIdleCallback redirect](test_case/idle-callback.html) | Runs in the browser's idle period |
 | [setInterval retry redirect](test_case/setinterval-retry.html) | Repeats the attempt every period |
 | [Config-driven redirect](test_case/config-driven.html) | Target fetched from a JSON config at runtime |
+| [Microtask redirect](test_case/microtask-redirect.html) | Navigation queued in a microtask |
+| [ES module top-level await](test_case/module-tla.html) | Navigation after a module's top-level await |
+| [Dynamic import module](test_case/dynamic-import.html) | Redirect logic lives in a dynamically imported module |
+| [onerror redirect](test_case/onerror-redirect.html) | Navigation from a global error handler |
+| [unhandledrejection redirect](test_case/unhandledrejection-redirect.html) | Navigation from an unhandled rejection |
 
 ### Frames / context
 
@@ -90,6 +101,8 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [base href path resolution](test_case/base-href.html) | Relative target resolves to `sub/` because of `<base>` |
 | [window.name redirect target](test_case/window-name.html) | Target carried across navigation in `window.name` |
 | [Current URL gate](test_case/current-url-gate.html) | Redirects only when the URL contains `go=1` |
+| [Parent-driven iframe](test_case/parent-driven-iframe.html) | The parent page rewrites the child iframe's location |
+| [srcdoc escape](test_case/srcdoc-escape.html) | Inline `srcdoc` script rewrites `top.location` |
 
 ### Code obfuscation
 
@@ -113,6 +126,8 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [JSON state redirect](test_case/json-state.html) | Target stored in an `application/json` data block |
 | [Reversed string](test_case/reversed-string.html) | Target stored reversed, restored with split/reverse/join |
 | [atob + location.assign](test_case/atob-only.html) | Base64 carries only the URL; decoded, then `assign`ed |
+| [Original setter via proxy](test_case/location-prototype-setter.html) | Proxy replaced `location`, original setter called directly |
+| [Object.assign into location](test_case/object-assign-location.html) | `Object.assign(location, {href})` triggers the setter |
 
 ### User interaction
 
@@ -121,6 +136,8 @@ Cases are grouped by technique. The home page supports filtering by category.
 | [Hidden anchor click](test_case/anchor-click.html) | JS clicks a hidden `<a>` element |
 | [Mousemove redirect](test_case/mousemove-event.html) | Fires on the first `mousemove` |
 | [Blur event redirect](test_case/blur-event.html) | Fires when the window loses focus |
+| [Visibility change redirect](test_case/visibilitychange-redirect.html) | Fires when the tab becomes hidden |
+| [Anchor target swap](test_case/anchor-target-swap.html) | Rewrites `a.target` and auto-clicks the link |
 
 ### False-positive test
 

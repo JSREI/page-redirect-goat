@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>location 对象直接赋值</title>
+</head>
+<body>
+
+<h1>location 对象直接赋值</h1>
+<p>页面没有写 <code>location.href = ...</code>，而是直接给全局 <code>location</code> 对象赋值。这是合法写法，效果类似 <code>location.href</code> 赋值，但语法上是“赋值给对象本身”。</p>
+<p>只搜索 <code>location.href</code> 会漏掉这种形态。</p>
+
+<script type="text/javascript">
+    // 用例：location 对象直接赋值
+    // 说明：给 location 对象本身赋值（而非 href 属性），同样触发导航。
+    // 逆向提示：搜索 `location =` 这种赋值形态；对 location 的 setter 下断点可同时覆盖两种写法。
+    setTimeout(function () {
+        location = 'redirected.html?case=location-object';
+    }, 1200);
+</script>
+</body>
+</html>

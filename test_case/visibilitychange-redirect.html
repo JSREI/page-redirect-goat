@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签页隐藏后跳转</title>
+</head>
+<body>
+
+<h1>标签页隐藏后跳转</h1>
+<p>页面监听 <code>visibilitychange</code>，当标签页变为不可见（切到其他标签页、最小化窗口）时完成跳转。</p>
+<p>在当前标签页保持可见时不会跳转；定位时注意 <code>document.visibilityState</code> 的分支判断。</p>
+
+<div id="result">当前可见，保持观察……</div>
+
+<script type="text/javascript">
+    // 用例：标签页隐藏后跳转
+    // 说明：导航由页面可见性变化触发，只在用户离开该标签页时发生。
+    // 逆向提示：定位 visibilitychange 事件与 document.hidden / visibilityState 的判断。
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+            location.href = 'redirected.html?case=visibilitychange';
+        }
+    });
+</script>
+</body>
+</html>

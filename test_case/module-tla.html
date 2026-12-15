@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES 模块顶层 await 后跳转</title>
+</head>
+<body>
+
+<h1>ES 模块顶层 await 后跳转</h1>
+<p>跳转代码写在 <code>&lt;script type="module"&gt;</code> 中，并在顶层使用了 <code>await</code>。模块脚本本身是延迟执行的，加上顶层 await，跳转时机与普通脚本不同。</p>
+<p>普通脚本执行完页面可能还没开始渲染，而模块脚本要等文档解析完成后才执行。</p>
+
+<script type="module">
+    // 用例：ES 模块顶层 await 后跳转
+    // 说明：module 脚本默认 deferred；顶层 await 让跳转在异步完成后才发生。
+    // 逆向提示：在 Sources 中查看模块脚本（通常带 ?module 或 type=module 标记）；对顶层 await 后的代码下断点。
+    await new Promise(function (resolve) {
+        setTimeout(resolve, 1200);
+    });
+    location.href = 'redirected.html?case=module-tla';
+</script>
+</body>
+</html>

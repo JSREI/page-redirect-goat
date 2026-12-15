@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>window.location.href 完整属性链</title>
+</head>
+<body>
+
+<h1>window.location.href 完整属性链</h1>
+<p>页面用完整的 <code>window.location.href</code> 属性链赋值。看起来是最普通的写法，但正因为“太普通”，常被复杂的混淆代码掩盖。</p>
+<p>本用例故意把赋值语句拆成多行并夹杂无关的表达式，练习在噪声中定位。</p>
+
+<script type="text/javascript">
+    // 用例：window.location.href 完整属性链
+    // 说明：最标准的写法，但在真实混淆代码中常与大量无关语句混排。
+    // 逆向提示：定位完整属性链；在 Sources 中用条件断点筛选“值包含 redirected”的赋值。
+    (function () {
+        var noiseA = [1, 2, 3].map(function (n) { return n * 2; });
+        var noiseB = 'unused';
+        var target = 'redirected.html?case=full-property-chain';
+
+        // 中间穿插一些无副作用语句
+        noiseA.length;
+        noiseB.length;
+
+        window.location.href = target;
+        noiseA.reverse();
+    })();
+</script>
+</body>
+</html>

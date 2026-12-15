@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态 import() 执行跳转模块</title>
+</head>
+<body>
+
+<h1>动态 import() 执行跳转模块</h1>
+<p>页面主脚本里没有任何跳转语句，只写了一句 <code>import('./redirect-module.js')</code>。跳转逻辑在被动态引入的模块中。</p>
+<p>动态 import 返回 Promise，模块加载并执行后才会发生跳转，网络与模块解析都会影响时机。</p>
+
+<script type="text/javascript">
+    // 用例：动态 import() 执行跳转模块
+    // 说明：跳转代码位于动态导入的 ES 模块，主脚本只负责发起加载。
+    // 逆向提示：在 Network 面板找被 import 的模块请求；对它下断点或阅读模块源码。
+    import('./redirect-module.js').catch(function () {
+        // 模块加载失败时不跳转
+    });
+</script>
+</body>
+</html>

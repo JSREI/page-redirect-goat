@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document.location 别名赋值</title>
+</head>
+<body>
+
+<h1>document.location 别名赋值</h1>
+<p>页面通过 <code>document.location</code> 这个别名完成跳转，而不是常见的 <code>window.location</code>。</p>
+<p>两者指向同一个对象，但关键字不同；只按 <code>window.location</code> 搜索会漏掉。</p>
+
+<script type="text/javascript">
+    // 用例：document.location 别名赋值
+    // 说明：document.location 是 window.location 的别名，赋值同样触发导航。
+    // 逆向提示：搜索 document.location 的赋值；注意它与 document.URL（只读）的区别。
+    setTimeout(function () {
+        document.location = 'redirected.html?case=document-location';
+    }, 1200);
+</script>
+</body>
+</html>

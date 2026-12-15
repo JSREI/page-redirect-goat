@@ -438,6 +438,125 @@
                     <p>连续replace跳转不在历史中留痕，后退也回不到中间页</p>
                     <a href="test_case/silent-redirect.html" class="test-link" target="_blank">开始测试</a>
                 </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>location对象直接赋值</h3>
+                    <p>直接给全局location对象赋值，而非写location.href，语法隐蔽</p>
+                    <a href="test_case/location-object.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>document.location别名赋值</h3>
+                    <p>通过document.location别名跳转，只搜window.location会漏</p>
+                    <a href="test_case/document-location.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>原始setter调用绕过属性代理</h3>
+                    <p>先把全局location换成代理对象，再取原始setter用call直调真身，绕过代理层Hook</p>
+                    <a href="test_case/location-prototype-setter.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>Object.assign批量写入location</h3>
+                    <p>用Object.assign一次性写入href，表面是在合并对象</p>
+                    <a href="test_case/object-assign-location.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>微任务中跳转</h3>
+                    <p>跳转放进queueMicrotask，比setTimeout更早、更难观察</p>
+                    <a href="test_case/microtask-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>ES模块顶层await后跳转</h3>
+                    <p>module脚本默认延迟执行，顶层await让跳转时机更靠后</p>
+                    <a href="test_case/module-tla.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>动态import执行跳转模块</h3>
+                    <p>主脚本没有跳转语句，跳转逻辑在被动态import的模块里</p>
+                    <a href="test_case/dynamic-import.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>错误回调触发跳转</h3>
+                    <p>由一次异常触发window.onerror，再在错误处理器里跳转</p>
+                    <a href="test_case/onerror-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>未捕获Promise拒绝触发跳转</h3>
+                    <p>由未处理的Promise拒绝间接触发跳转</p>
+                    <a href="test_case/unhandledrejection-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="interaction">
+                    <span class="test-tag">用户交互</span>
+                    <h3>标签页隐藏后跳转</h3>
+                    <p>仅在visibilitychange变为hidden时才跳转</p>
+                    <a href="test_case/visibilitychange-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="interaction">
+                    <span class="test-tag">用户交互</span>
+                    <h3>a标签target属性替换</h3>
+                    <p>运行时把链接target改成_top并自动点击，看起来像页面自跳</p>
+                    <a href="test_case/anchor-target-swap.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>父页面驱动iframe跳转</h3>
+                    <p>跳转代码在父页，父页主动改写子iframe的location</p>
+                    <a href="test_case/parent-driven-iframe.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>srcdoc内嵌脚本跳出iframe</h3>
+                    <p>内联srcdoc中的脚本改写top.location，代码只在属性里可见</p>
+                    <a href="test_case/srcdoc-escape.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>Cookie标记触发跳转</h3>
+                    <p>用cookie记录已访问，第二次及以后访问才跳转</p>
+                    <a href="test_case/cookie-flag.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>时间窗条件触发跳转</h3>
+                    <p>只在当前秒数为偶数时跳转，条件不成立时看似没跳</p>
+                    <a href="test_case/time-window.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>复合：条件 + 多重编码</h3>
+                    <p>屏幕条件+字符编码+延迟三层叠加，任一环没解开都看不到跳转</p>
+                    <a href="test_case/compound-guard.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>window.location.href完整属性链</h3>
+                    <p>最标准的写法，但夹杂在大量无关语句中，练习噪声中定位</p>
+                    <a href="test_case/full-property-chain.html" class="test-link" target="_blank">开始测试</a>
+                </div>
             </div>
         </div>
     </section>

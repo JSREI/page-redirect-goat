@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未捕获 Promise 拒绝触发跳转</title>
+</head>
+<body>
+
+<h1>未捕获 Promise 拒绝触发跳转</h1>
+<p>页面制造一个没有被 catch 的 Promise 拒绝，<code>unhandledrejection</code> 处理器收到后完成跳转。</p>
+<p>与 onerror 类似，但走的是 Promise 拒绝的事件通道，控制台会看到一条未处理的拒绝警告。</p>
+
+<div id="result">即将产生一次未处理的拒绝……</div>
+
+<script type="text/javascript">
+    // 用例：未捕获 Promise 拒绝触发跳转
+    // 说明：导航挂在 unhandledrejection 回调里，由异步拒绝间接触发。
+    // 逆向提示：定位 addEventListener('unhandledrejection') 回调，确认被拒绝的 Promise 来源。
+    window.addEventListener('unhandledrejection', function () {
+        var el = document.getElementById('result');
+        if (el) el.textContent = '捕获到未处理的拒绝，即将跳转……';
+        setTimeout(function () {
+            location.href = 'redirected.html?case=unhandledrejection';
+        }, 500);
+    });
+
+    setTimeout(function () {
+        Promise.reject(new Error('demo rejection'));
+    }, 800);
+</script>
+</body>
+</html>
