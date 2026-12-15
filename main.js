@@ -143,17 +143,22 @@
     }
 
     /* ---------- GitHub Star 数 ---------- */
+    // 规则：
+    //   1) 通过 GitHub API 实时获取
+    //   2) 缓存有效期 30 分钟；有效期内不再发请求，直接用缓存
+    //   3) 缓存过期后才重新请求；若本次请求失败，则回退到上次缓存（即使已过期）
     var STAR_CACHE_KEY = 'prg-repo-stars-v1';
-    var STAR_CACHE_TTL = 60 * 60 * 1000; // 1 小时
+    var STAR_CACHE_TTL = 30 * 60 * 1000; // 30 分钟
+    var STAR_TIMEOUT = 8000;             // 单次请求超时
 
+    // 读取缓存：返回 { repos, timestamp }, 无缓存或损坏时返回 null
     function readStarCache() {
         try {
             var raw = localStorage.getItem(STAR_CACHE_KEY);
             if (!raw) return null;
             var data = JSON.parse(raw);
-            if (!data || typeof data.timestamp !== 'number') return null;
-            if (Date.now() - data.timestamp > STAR_CACHE_TTL) return null;
-            return data.repos || null;
+            if (!data || typeof data.timestamp !== 'number' || !data.repos) return null;
+            return data;
         } catch (e) {
             return null;
         }
@@ -165,7 +170,13 @@
                 timestamp: Date.now(),
                 repos: repos
             }));
-        } catch (e) { /* ignore */ }
+        } catch (e) { /* 无痕模式或配额满时忽略 */ }
+    }
+
+    function formatStars(value) {
+        return value >= 1000
+            ? (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+            : String(value);
     }
 
     function applyStars(repos) {
@@ -176,59 +187,95 @@
             var value = repos[name];
             if (typeof value !== 'number') return;
             var num = node.querySelector('span');
-            if (num) num.textContent = value >= 1000
-                ? (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
-                : String(value);
+            if (num) num.textContent = formatStars(value);
         });
+    }
+
+    // 带超时的 JSON 请求；失败抛出异常
+    function fetchJson(url) {
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, STAR_TIMEOUT) : null;
+
+        return fetch(url, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+            signal: controller ? controller.signal : undefined,
+            cache: 'no-store'
+        })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                if (timer) clearTimeout(timer);
+                return data;
+            })
+            .catch(function (err) {
+                if (timer) clearTimeout(timer);
+                throw err;
+            });
     }
 
     function fetchStars() {
         var cached = readStarCache();
-        if (cached) {
-            applyStars(cached);
+
+        // 缓存仍在有效期内：直接用缓存，不发任何请求
+        if (cached && (Date.now() - cached.timestamp) < STAR_CACHE_TTL) {
+            applyStars(cached.repos);
             return;
         }
 
-        var nodes = document.querySelectorAll('.repo-badge-star[data-repo]');
-        var repos = {};
-        Array.prototype.forEach.call(nodes, function (node) {
-            repos[node.getAttribute('data-repo')] = null;
-        });
-        var names = Object.keys(repos).filter(function (n) { return n; });
+        // 缓存已过期或不存在：先展示旧缓存兜底（如果有），再请求最新值
+        var staleRepos = cached ? cached.repos : null;
+        if (staleRepos) applyStars(staleRepos);
+
+        var names = [];
+        Array.prototype.forEach.call(
+            document.querySelectorAll('.repo-badge-star[data-repo]'),
+            function (node) {
+                var name = node.getAttribute('data-repo');
+                if (name && names.indexOf(name) === -1) names.push(name);
+            }
+        );
         if (!names.length) return;
 
         var resolved = {};
         var pending = names.length;
 
-        function done() {
+        function settle() {
+            pending--;
             if (pending > 0) return;
-            var hasAny = Object.keys(resolved).some(function (k) {
+
+            var freshNames = Object.keys(resolved).filter(function (k) {
                 return typeof resolved[k] === 'number';
             });
-            applyStars(resolved);
-            if (hasAny) writeStarCache(resolved);
+
+            if (freshNames.length > 0) {
+                // 合并：新取到的值与旧缓存（如果某个仓库请求失败则沿用旧值）
+                var merged = {};
+                Object.keys(staleRepos || {}).forEach(function (k) {
+                    merged[k] = staleRepos[k];
+                });
+                freshNames.forEach(function (k) { merged[k] = resolved[k]; });
+                applyStars(merged);
+                writeStarCache(merged);
+            } else if (staleRepos) {
+                // 全部请求失败：使用上次缓存（即使已过期）
+                applyStars(staleRepos);
+            }
+            // 既无新数据也无旧缓存时，保留 HTML 里的静态兜底值
         }
 
         names.forEach(function (name) {
-            fetch('https://api.github.com/repos/' + name, {
-                headers: { 'Accept': 'application/vnd.github+json' }
-            })
-                .then(function (res) {
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return res.json();
-                })
+            fetchJson('https://api.github.com/repos/' + name)
                 .then(function (data) {
                     if (typeof data.stargazers_count === 'number') {
                         resolved[name] = data.stargazers_count;
                     }
-                    pending--;
-                    done();
+                    settle();
                 })
                 .catch(function (err) {
-                    // 匿名请求限流或离线时静默失败，保留静态兜底值
                     console.debug('[page-redirect-goat] star fetch failed:', name, err && err.message);
-                    pending--;
-                    done();
+                    settle();
                 });
         });
     }
