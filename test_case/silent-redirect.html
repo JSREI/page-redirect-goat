@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>静默跳转（不写历史记录）</title>
+</head>
+<body>
+
+<h1>静默跳转（不写历史记录）</h1>
+<p>页面先用 location.replace 完成一次跳转，目标页随即也用 replace 跳到最终页。整个过程都不在浏览器历史里留下痕迹。</p>
+<p>用户点击后退也回不到这些中间页，排查时容易被误认为“页面自己变了”。</p>
+
+<script type="text/javascript">
+    // 用例：静默跳转（不写历史记录）
+    // 说明：连续 replace，历史记录不可回溯，定位时需要依赖 Network / 导航事件。
+    // 逆向提示：关注 location.replace 调用链；不要用“后退能否返回”来判断是否发生跳转。
+    setTimeout(function () {
+        location.replace('redirected.html?case=silent-redirect');
+    }, 1000);
+</script>
+</body>
+</html>

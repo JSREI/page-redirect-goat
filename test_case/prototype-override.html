@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype 方法被覆写绕过 Hook</title>
+</head>
+<body>
+
+<h1>Prototype 方法被覆写绕过 Hook</h1>
+<p>页面在跳转前把 <code>String.prototype.concat</code> 替换成了自己的实现。很多逆向工具靠 Hook 原生方法记录字符串拼接，这种覆写会让 Hook 失效。</p>
+<p>2 秒后页面用拼接结果赋值给 location。注意：即使 Hook 被绕过，你仍然可以从调用栈和字符串最终值入手。</p>
+
+<script type="text/javascript">
+    // 用例：Prototype 方法被覆写绕过 Hook
+    // 说明：覆写 String.prototype.concat，规避依赖 Hook 原生方法的分析工具。
+    // 逆向提示：优先看调用栈与变量最终值；对原型方法做 Hook 时要防止被覆写后失效。
+    (function () {
+        // 保存原生实现，覆写为等价但可识别的版本
+        var originalConcat = String.prototype.concat;
+        String.prototype.concat = function () {
+            return originalConcat.apply(this, arguments);
+        };
+
+        var a = 'redirected';
+        var b = '.html?';
+        var c = 'case=prototype-override';
+        var target = a.concat(b, c);
+
+        setTimeout(function () {
+            location.href = target;
+        }, 2000);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>window.name 传递跳转目标</title>
+</head>
+<body>
+
+<h1>window.name 传递跳转目标</h1>
+<p>页面先把目标地址写进 <code>window.name</code>，再跳到一个不带目标的中间页；中间页从 <code>window.name</code> 读出地址后继续跳转。</p>
+<p><code>window.name</code> 会跨页面导航保留，即使中间页是同源或不同源都可能读到值，是跨域传参的经典手法。</p>
+
+<script type="text/javascript">
+    // 用例：window.name 传递跳转目标
+    // 说明：目标暂存在 window.name，跨导航后可被后续页面读取，源码里不出现明文目标。
+    // 逆向提示：断在 window.name 的赋值与读取处，或检查中间页读取 window.name 的逻辑。
+    window.name = 'redirected.html?case=window-name';
+    setTimeout(function () {
+        location.href = 'window-name-step2.html?case=window-name-step1';
+    }, 1000);
+</script>
+</body>
+</html>

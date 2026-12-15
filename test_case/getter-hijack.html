@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>getter 劫持 location</title>
+</head>
+<body>
+
+<h1>getter 劫持 location</h1>
+<p>页面定义了一个同名的全局 <code>location</code> 变量，并通过 getter 访问它。表面上像是使用了浏览器原生 location，实际读取的是自定义对象。</p>
+<p>直接 Hook <code>window.location</code> 未必能观察到这次赋值，需要分清访问的是哪个对象。</p>
+
+<script type="text/javascript">
+    // 用例：getter 劫持 location
+    // 说明：用自定义 getter 覆盖全局 location 的读取路径，混淆真实跳转目标与调用位置。
+    // 逆向提示：断在 getter 定义处或对自定义对象属性赋值处下断点，区分原生 location 与本地变量。
+    (function () {
+        var realLocation = window.location;
+        var fakeLocation = {
+            href: ''
+        };
+
+        Object.defineProperty(window, '__pgLocation', {
+            get: function () {
+                return fakeLocation;
+            }
+        });
+
+        // 表面看起来用的是 location，实际读取 __pgLocation
+        window.__pgLocation.href = 'redirected.html?case=getter-hijack';
+
+        setTimeout(function () {
+            // 真正发生跳转的位置
+            realLocation.href = fakeLocation.href;
+        }, 1500);
+    })();
+</script>
+</body>
+</html>

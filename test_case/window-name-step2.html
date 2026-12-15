@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>window.name 传递跳转目标（中间页）</title>
+</head>
+<body>
+
+<h1>window.name 中间页</h1>
+<p>本页从上一页继承的 <code>window.name</code> 中取出目标地址，然后继续跳转。</p>
+
+<script type="text/javascript">
+    // 用例：window.name 传递跳转目标（中间页）
+    // 说明：从 window.name 读取上一页留下的目标，完成第二跳。
+    // 逆向提示：中间页源码通常很短，重点是 window.name 的读取。
+    setTimeout(function () {
+        var target = window.name || 'redirected.html?case=window-name';
+        location.href = target;
+    }, 1000);
+</script>
+</body>
+</html>
