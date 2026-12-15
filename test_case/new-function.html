@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>new Function 构造执行</title>
+</head>
+<body>
+
+<h1>new Function 构造执行</h1>
+<p>跳转代码以字符串形式通过 new Function 构造并立即执行，全程没有直接书写 location 赋值语句。</p>
+<p>只 Hook eval 抓不到这里，需要对 Function 构造函数或执行时的调用栈做分析。</p>
+
+<script type="text/javascript">
+    // 用例：new Function 构造执行
+    // 说明：与 eval 类似，但走 Function 构造函数，混淆器常用这种写法。
+    // 逆向提示：Hook Function 构造函数，或在 Sources 中查看匿名函数脚本（VM 开头的源码）。
+    new Function('location.href="redirected.html?case=new-function"')();
+</script>
+</body>
+</html>

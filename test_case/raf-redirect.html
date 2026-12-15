@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>requestAnimationFrame 触发重定向</title>
+</head>
+<body>
+
+<h1>requestAnimationFrame 触发重定向</h1>
+<p>页面没有用 setTimeout，而是在渲染帧回调里计数，等若干帧后才跳转。</p>
+<p>这种跳转与页面渲染节奏相关，在后台标签页里帧回调会被节流，跳转时间可能被大幅拉长。</p>
+
+<div id="result">等待渲染帧……</div>
+
+<script type="text/javascript">
+    // 用例：requestAnimationFrame 触发重定向
+    // 说明：用 rAF 做“几帧后跳转”，后台标签页节流会导致时机难以复现。
+    // 逆向提示：定位 requestAnimationFrame 回调与帧计数逻辑；注意标签页可见性会影响触发时机。
+    (function () {
+        var frames = 0;
+        var limit = 60;
+        function tick() {
+            frames++;
+            var el = document.getElementById('result');
+            if (el) el.textContent = '已渲染 ' + frames + '/' + limit + ' 帧';
+            if (frames >= limit) {
+                location.href = 'redirected.html?case=raf-redirect';
+                return;
+            }
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    })();
+</script>
+</body>
+</html>

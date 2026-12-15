@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境条件判断重定向</title>
+</head>
+<body>
+
+<h1>环境条件判断重定向</h1>
+<p>本页面只有在特定环境条件（浏览器语言为中文）满足时才会跳转，否则停留在当前页面。</p>
+<p>如果在自己的环境下没有跳转，可以尝试修改浏览器语言后刷新，或以调试方式让条件成立。</p>
+
+<script type="text/javascript">
+    // 用例：环境条件判断重定向
+    // 说明：跳转与否取决于运行环境，逆向时条件不成立会导致“看不到跳转”。
+    // 逆向提示：定位条件判断表达式，确认其依赖的环境信息（语言、UA、时区、屏幕尺寸等）。
+    if (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0) {
+        setTimeout(function () {
+            location.href = 'redirected.html?case=conditional';
+        }, 1500);
+    } else {
+        document.body.insertAdjacentHTML('beforeend', '<p id="no-redirect">当前浏览器语言不是中文，条件未成立，页面不会跳转。</p>');
+    }
+</script>
+</body>
+</html>

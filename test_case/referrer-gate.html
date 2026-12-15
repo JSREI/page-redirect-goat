@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referer 条件重定向</title>
+</head>
+<body>
+
+<h1>Referer 条件重定向</h1>
+<p>本页面只有在带有来源页（Referer）时才会跳转；直接访问（例如手动打开地址栏）时不跳转。</p>
+<p>定位时注意 <code>document.referrer</code> 的判断，以及不同进入方式导致的差异。</p>
+
+<div id="result">等待判断……</div>
+
+<script type="text/javascript">
+    // 用例：Referer 条件重定向
+    // 说明：跳转与否取决于请求是否带有 Referer，直接打开和从其他页面跳入的行为不同。
+    // 逆向提示：检查 document.referrer 的使用位置；可以在 Network / 断点中观察进入方式。
+    var ref = document.referrer;
+    if (ref && ref.length > 0) {
+        setTimeout(function () {
+            location.href = 'redirected.html?case=referrer-gate';
+        }, 1000);
+    } else {
+        document.getElementById('result').textContent = '直接访问，无 Referer，不跳转。';
+    }
+</script>
+</body>
+</html>

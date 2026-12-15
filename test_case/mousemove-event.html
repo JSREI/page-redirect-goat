@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鼠标移动触发重定向</title>
+</head>
+<body>
+
+<h1>鼠标移动触发重定向</h1>
+<p>本页面在用户第一次移动鼠标时才触发跳转，页面加载后并不立即跳转。</p>
+<p>定位时注意事件监听器的注册位置，以及监听器内部的跳转逻辑。</p>
+
+<script type="text/javascript">
+    // 用例：鼠标移动触发重定向
+    // 说明：跳转由用户交互事件触发，静态分析时容易漏掉。
+    // 逆向提示：对 addEventListener('mousemove') 或 location.href 赋值下断点。
+    document.addEventListener('mousemove', function () {
+        location.href = 'redirected.html?case=mousemove-event';
+    }, { once: true });
+</script>
+</body>
+</html>

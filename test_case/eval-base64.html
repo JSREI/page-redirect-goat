@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 + eval 混淆重定向</title>
+</head>
+<body>
+
+<h1>Base64 + eval 混淆重定向</h1>
+<p>跳转代码本身被 Base64 编码后存放在字符串中，运行时才解码并执行。</p>
+<p>尝试对 payload 做 Base64 解码，或者 Hook eval / atob 观察实际执行的代码。</p>
+
+<script type="text/javascript">
+    // 用例：Base64 + eval 混淆重定向
+    // 说明：明文跳转语句被 Base64 编码，运行时 atob 解码后交给 eval 执行。
+    // 逆向提示：Hook eval，可以直接拿到解码后的跳转代码。
+    var payload = 'bG9jYXRpb24uaHJlZj0icmVkaXJlY3RlZC5odG1sP2Nhc2U9YmFzZTY0LWV2YWwi';
+    eval(atob(payload));
+</script>
+</body>
+</html>

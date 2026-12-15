@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iframe 跳出到顶层（内嵌页面）</title>
+</head>
+<body>
+
+<h1>iframe 跳出到顶层（内嵌页面）</h1>
+<p>本页面运行在 iframe 内，会在 2 秒后把顶层窗口导航到目标页。</p>
+
+<script type="text/javascript">
+    // 用例：iframe 跳出到顶层（内嵌页面）
+    // 说明：同源时 top.location 可直接改写，整站跳出 iframe。
+    // 逆向提示：定位 top / parent 上的 location 赋值；非同源时浏览器会抛出 SecurityError。
+    setTimeout(function () {
+        try {
+            top.location.href = 'redirected.html?case=iframe-escape';
+        } catch (e) {
+            location.href = 'redirected.html?case=iframe-escape';
+        }
+    }, 2000);
+</script>
+</body>
+</html>

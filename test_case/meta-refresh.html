@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        用例：Meta 刷新重定向
+        说明：完全不依赖 JavaScript，由浏览器解析 meta 标签后定时跳转。
+        逆向提示：页面源码/DOM 中不存在 "location" 相关的 JS 代码，需要关注 meta 标签。
+    -->
+    <meta http-equiv="refresh" content="3;url=redirected.html?case=meta-refresh">
+    <title>Meta 刷新重定向</title>
+</head>
+<body>
+
+<h1>Meta 刷新重定向</h1>
+<p>本页面不包含任何跳转相关的 JavaScript 代码，将在 3 秒后通过 meta 标签自动跳转到目标页面。</p>
+<p>观察页面源码，找到完成跳转的那一行。</p>
+
+</body>
+</html>

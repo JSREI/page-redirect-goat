@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重定向成功</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e8f0fe;
+            color: #202124;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            max-width: 560px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #1a73e8;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #5f6368;
+            margin-bottom: 30px;
+        }
+
+        dl {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        dt {
+            font-weight: 600;
+            color: #202124;
+            margin-top: 12px;
+        }
+
+        dt:first-child {
+            margin-top: 0;
+        }
+
+        dd {
+            color: #5f6368;
+            margin: 4px 0 0 0;
+            word-break: break-all;
+            font-family: Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: #1a73e8;
+            color: #fff;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            background-color: #174ea6;
+        }
+
+        .tip {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #5f6368;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>重定向成功</h1>
+    <p class="description">你已经被来源页面重定向到了这个目标页面，说明该用例的跳转逻辑已经触发。</p>
+
+    <dl>
+        <dt>来源用例</dt>
+        <dd id="case-name">未知</dd>
+        <dt>页面来源（Referer）</dt>
+        <dd id="referrer">直接访问</dd>
+        <dt>当前地址</dt>
+        <dd id="current-url">-</dd>
+    </dl>
+
+    <a class="back-link" href="../index.html">返回用例列表</a>
+
+    <p class="tip">提示：如果你正在测试逆向工具能否定位重定向代码，请回到来源页面，在触发跳转前观察调用栈、断点与 Hook 记录。</p>
+</div>
+
+<script type="text/javascript">
+    const params = new URLSearchParams(location.search);
+    document.getElementById('case-name').textContent = params.get('case') || '未知';
+    document.getElementById('referrer').textContent = document.referrer || '直接访问';
+    document.getElementById('current-url').textContent = location.href;
+</script>
+</body>
+</html>

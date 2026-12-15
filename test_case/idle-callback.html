@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>requestIdleCallback 空闲时重定向</title>
+</head>
+<body>
+
+<h1>requestIdleCallback 空闲时重定向</h1>
+<p>页面把跳转安排在浏览器“空闲时段”执行。页面繁忙或主线程被占用时，跳转会被延后到空闲时间。</p>
+<p>这是与帧回调类似但语义不同的低优先级调度方式。</p>
+
+<div id="result">等待空闲时段……</div>
+
+<script type="text/javascript">
+    // 用例：requestIdleCallback 空闲时重定向
+    // 说明：跳转被安排到空闲回调，触发时机取决于主线程负载。
+    // 逆向提示：定位 requestIdleCallback 回调；注意不支持该 API 的环境会走 setTimeout 回退分支。
+    (function () {
+        var run = function () {
+            document.getElementById('result').textContent = '进入空闲时段，即将跳转……';
+            location.href = 'redirected.html?case=idle-callback';
+        };
+        if (typeof requestIdleCallback === 'function') {
+            requestIdleCallback(run, { timeout: 2000 });
+        } else {
+            setTimeout(run, 1200);
+        }
+    })();
+</script>
+</body>
+</html>

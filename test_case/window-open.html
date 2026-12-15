@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>window.open 自我跳转</title>
+</head>
+<body>
+
+<h1>window.open 自我跳转</h1>
+<p>本页面没有使用 location 赋值，而是通过 window.open 以 _self 为目标打开目标页面。</p>
+<p>这种写法在 Hook location 相关属性时不一定能捕获到，需要关注 window.open。</p>
+
+<script type="text/javascript">
+    // 用例：window.open 自我跳转
+    // 说明：以 _self 打开新地址，效果与 location 赋值类似，但走的是另一个 API。
+    // 逆向提示：对 window.open 下断点或 Hook，注意第二个参数为 _self。
+    setTimeout(function () {
+        window.open('redirected.html?case=window-open', '_self');
+    }, 2000);
+</script>
+</body>
+</html>

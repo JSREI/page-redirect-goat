@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源加载完成触发重定向</title>
+</head>
+<body>
+
+<h1>资源加载完成触发重定向</h1>
+<p>页面先创建一个图片并异步加载它，图片的 load 回调触发后才发生跳转。</p>
+<p>跳转与网络资源加载的完成时机绑定，资源和网络慢时跳转会明显推迟。</p>
+
+<div id="result">正在加载图片……</div>
+
+<script type="text/javascript">
+    // 用例：资源加载完成触发重定向
+    // 说明：跳转挂在 Image.onload 上，由资源加载完成间接触发。
+    // 逆向提示：定位 Image / 资源元素的 onload 回调；类似手法也可挂在 script.onload、iframe.onload 上。
+    (function () {
+        var img = new Image();
+        // 1x1 透明像素，避免依赖外部网络
+        img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+        img.onload = function () {
+            document.getElementById('result').textContent = '图片加载完成，即将跳转……';
+            setTimeout(function () {
+                location.href = 'redirected.html?case=image-onload';
+            }, 800);
+        };
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态加载外部脚本重定向</title>
+</head>
+<body>
+
+<h1>动态加载外部脚本重定向</h1>
+<p>页面启动时动态创建一个 script 标签，从外部 URL 拉取并执行跳转脚本。</p>
+<p>跳转逻辑既不在当前 HTML 里，也不是静态引入，需要在 Network 面板里找到动态请求的脚本。</p>
+
+<script type="text/javascript">
+    // 用例：动态加载外部脚本重定向
+    // 说明：script src 由运行时拼接生成，静态扫描 HTML 看不到这个脚本地址。
+    // 逆向提示：Hook document.createElement('script') 或监听 DOMNodeInserted / MutationObserver，观察动态插入的 script。
+    (function () {
+        var base = 'redirect';
+        var name = 'dynamic-loader.js';
+        var s = document.createElement('script');
+        s.src = base + '-' + name;
+        s.async = false;
+        document.head.appendChild(s);
+    })();
+</script>
+</body>
+</html>

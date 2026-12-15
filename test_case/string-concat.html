@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字符串分段拼接 URL</title>
+</head>
+<body>
+
+<h1>字符串分段拼接 URL</h1>
+<p>目标地址被拆成多个片段存放在数组里，运行时才拼接成完整地址。</p>
+<p>静态搜索完整 URL 无法命中，需要还原拼接逻辑或在字符串拼接处下断点。</p>
+
+<script type="text/javascript">
+    // 用例：字符串分段拼接 URL
+    // 说明：URL 被切分成若干段，拼接后才赋值给 location，隐藏完整明文。
+    // 逆向提示：观察数组内容与 join 调用，或 Hook String.prototype.concat / Array.prototype.join。
+    var parts = ['redirected', '.html?', 'case=string', '-concat'];
+    var url = parts.join('');
+    setTimeout(function () {
+        location.href = url;
+    }, 1500);
+</script>
+</body>
+</html>

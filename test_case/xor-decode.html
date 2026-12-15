@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOR 编码还原目标地址</title>
+</head>
+<body>
+
+<h1>XOR 编码还原目标地址</h1>
+<p>目标地址被按字符逐位与固定密钥做 XOR 后存成数字数组，运行时再 XOR 还原。</p>
+<p>单纯 Base64 / 明文搜索都找不到目标，需要从解码函数反推密钥与还原逻辑。</p>
+
+<script type="text/javascript">
+    // 用例：XOR 编码还原目标地址
+    // 说明：数字数组是目标 URL 与密钥 XOR 的结果，密钥在代码中单独存放。
+    // 逆向提示：定位还原循环，从异或运算反推密钥；也可以对 String.fromCharCode 下断点拿到明文。
+    var codes = [40, 63, 62, 51, 40, 63, 57, 46, 63, 62, 116, 50, 46, 55, 54, 101, 57, 59, 41, 63, 103, 34, 53, 40, 119, 62, 63, 57, 53, 62, 63];
+    var key = 0x5a;
+    var chars = [];
+    for (var i = 0; i < codes.length; i++) {
+        chars.push(String.fromCharCode(codes[i] ^ key));
+    }
+    var target = chars.join('');
+    setTimeout(function () {
+        location.href = target;
+    }, 1200);
+</script>
+</body>
+</html>

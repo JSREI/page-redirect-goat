@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>location.replace 延迟重定向</title>
+</head>
+<body>
+
+<h1>location.replace 延迟重定向</h1>
+<p>本页面会在 2 秒后使用 location.replace 跳转到目标页面。</p>
+<p>replace 不会在浏览器历史中保留当前页面，观察与 location.href 赋值的区别。</p>
+
+<script type="text/javascript">
+    // 用例：location.replace 延迟重定向
+    // 说明：延迟执行 + location.replace，避免用户回退到当前页面。
+    // 逆向提示：setTimeout 内才发生跳转，需要在定时器回调中定位。
+    window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+            window.location.replace('redirected.html?case=location-replace');
+        }, 2000);
+    });
+</script>
+</body>
+</html>

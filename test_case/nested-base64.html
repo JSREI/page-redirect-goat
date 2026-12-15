@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多级 Base64 嵌套解码</title>
+</head>
+<body>
+
+<h1>多级 Base64 嵌套解码</h1>
+<p>跳转代码经过了两层 Base64 编码。只解一次得到的是另一段 Base64 文本，需要再解一次。</p>
+<p>练习逐层剥壳：确认当前输出形态，再决定下一步解码。</p>
+
+<script type="text/javascript">
+    // 用例：多级 Base64 嵌套解码
+    // 说明：双层 Base64，单次解码只会得到中间串，容易误判为“没解出来”。
+    // 逆向提示：观察每次解码结果的可打印字符/前缀，判断是否需要继续解码。
+    var payload = 'Ykc5allYUnBiMjR1YUhKbFpqMGljbVZrYVhKbFkzUmxaQzVvZEcxc1AyTmhjMlU5Ym1WemRHVmtMWEJ5YjNSbFkzUnBiMjRp';
+    var once = atob(payload);
+    var twice = atob(once);
+    new Function(twice)();
+</script>
+</body>
+</html>

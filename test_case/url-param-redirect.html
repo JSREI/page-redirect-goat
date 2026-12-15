@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL 参数控制跳转目标</title>
+</head>
+<body>
+
+<h1>URL 参数控制跳转目标</h1>
+<p>本页面从 URL 的 <code>url</code> 参数中读取跳转目标，未提供参数时跳转到默认目标页。</p>
+<p>这类“参数驱动跳转”是开放重定向（Open Redirect）的教学雏形，也是逆向时常见的定位入口。</p>
+
+<script type="text/javascript">
+    // 用例：URL 参数控制跳转目标
+    // 说明：目标地址由请求参数决定，源码中不存在固定目标 URL。
+    // 逆向提示：定位 URLSearchParams / location.search 的解析逻辑，并检查参数校验与回退分支。
+    (function () {
+        var params = new URLSearchParams(location.search);
+        var target = params.get('url') || 'redirected.html?case=url-param';
+
+        // 仅允许相对地址，避免变成真正的开放重定向
+        if (!/^[^:]+$/.test(target) || target.indexOf('//') === 0) {
+            target = 'redirected.html?case=url-param';
+        }
+
+        setTimeout(function () {
+            location.href = target;
+        }, 1000);
+    })();
+</script>
+</body>
+</html>

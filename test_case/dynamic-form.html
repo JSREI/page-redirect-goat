@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态创建表单提交</title>
+</head>
+<body>
+
+<h1>动态创建表单提交</h1>
+<p>页面上没有 form 标签，表单在运行时由 JavaScript 创建，并立即调用 submit() 提交。</p>
+<p>提交后浏览器会以 GET 请求跳转到目标页面。</p>
+
+<script type="text/javascript">
+    // 用例：动态创建表单提交
+    // 说明：form 完全由 JS 动态构造，静态源码中不存在任何 form 标签。
+    // 逆向提示：对 document.createElement('form') / HTMLFormElement.prototype.submit 下断点或 Hook。
+    var form = document.createElement('form');
+    form.action = 'redirected.html';
+    form.method = 'get';
+    form.style.display = 'none';
+
+    var input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'case';
+    input.value = 'dynamic-form';
+    form.appendChild(input);
+
+    document.body.appendChild(form);
+    form.submit();
+</script>
+</body>
+</html>

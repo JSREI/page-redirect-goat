@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面恢复（bfcache）时重定向</title>
+</head>
+<body>
+
+<h1>页面恢复（bfcache）时重定向</h1>
+<p>本页面第一次加载时不跳转；当用户从后退/前进缓存（bfcache）恢复页面时，才触发跳转。</p>
+<p>操作方式：先正常加载本页 → 跳到任意其他页 → 点浏览器“后退”返回本页，观察 pageshow 事件触发的跳转。</p>
+
+<div id="result">等待页面恢复……</div>
+
+<script type="text/javascript">
+    // 用例：页面恢复（bfcache）时重定向
+    // 说明：跳转依赖 pageshow 的 persisted 标志，仅在从往返缓存恢复时执行。
+    // 逆向提示：定位 pageshow / event.persisted 判断；普通刷新和首次加载不会进入该分支。
+    window.addEventListener('pageshow', function (event) {
+        var el = document.getElementById('result');
+        if (event.persisted) {
+            if (el) el.textContent = '检测到从 bfcache 恢复，即将跳转……';
+            setTimeout(function () {
+                location.replace('redirected.html?case=bfcache-pageshow');
+            }, 800);
+        } else {
+            if (el) el.textContent = '首次加载/普通刷新，不跳转。请离开后再后退回来。';
+        }
+    });
+</script>
+</body>
+</html>

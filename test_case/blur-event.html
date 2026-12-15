@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>失焦事件触发重定向</title>
+</head>
+<body>
+
+<h1>失焦事件触发重定向</h1>
+<p>本页面在窗口失去焦点（例如切换到其他窗口、其他标签页）时触发跳转。</p>
+<p>保持窗口在前台时页面不会跳转，需要切走或让窗口失焦才能观察到跳转。</p>
+
+<script type="text/javascript">
+    // 用例：失焦事件触发重定向
+    // 说明：跳转由 blur 事件触发，只在用户离开当前窗口时发生。
+    // 逆向提示：定位 addEventListener('blur') 回调；类似手法还有 visibilitychange、pagehide。
+    window.addEventListener('blur', function () {
+        location.href = 'redirected.html?case=blur-event';
+    }, { once: true });
+</script>
+</body>
+</html>

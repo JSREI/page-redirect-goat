@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十六进制转义字符串</title>
+</head>
+<body>
+
+<h1>十六进制转义字符串</h1>
+<p>目标地址以 <code>\xNN</code> 十六进制转义形式写在字符串中，浏览器解析字符串时自动还原。</p>
+<p>搜索明文 URL 无法命中，需要在源码或运行时把转义序列还原出来。</p>
+
+<script type="text/javascript">
+    // 用例：十六进制转义字符串
+    // 说明：URL 用 \xNN 转义书写，肉眼很难直接读出目标地址。
+    // 逆向提示：在 DevTools 中查看字符串的真实值，或对转义序列做批量还原。
+    var target = '\x72\x65\x64\x69\x72\x65\x63\x74\x65\x64\x2e\x68\x74\x6d\x6c\x3f\x63\x61\x73\x65\x3d\x68\x65\x78\x2d\x65\x73\x63\x61\x70\x65';
+    setTimeout(function () {
+        location.href = target;
+    }, 1200);
+</script>
+</body>
+</html>

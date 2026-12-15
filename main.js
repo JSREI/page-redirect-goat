@@ -69,6 +69,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 用例分类筛选
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const testCardsAll = document.querySelectorAll('.test-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.getAttribute('data-filter');
+
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            testCardsAll.forEach(card => {
+                const category = card.getAttribute('data-category');
+                card.classList.toggle('hidden', filter !== 'all' && category !== filter);
+            });
+        });
+    });
 });
 
 // 添加GitHub星标数量实时获取功能，带缓存功能

@@ -38,25 +38,335 @@
     <section id="test-cases" class="screen">
         <div class="container">
             <h2>测试用例列表</h2>
-            <p class="description">这是一个用于逆向练习的页面重定向靶场，点击下方链接开始测试</p>
-            
+            <p class="description">这是一个用于逆向练习的页面重定向靶场，点击下方链接开始测试。所有用例最终都会跳转到“重定向成功”页面，方便确认跳转是否触发</p>
+
+            <div class="test-filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="detect">环境检测</button>
+                <button class="filter-btn" data-filter="form">表单提交</button>
+                <button class="filter-btn" data-filter="timing">时序控制</button>
+                <button class="filter-btn" data-filter="runtime">时机/异步</button>
+                <button class="filter-btn" data-filter="frame">框架/上下文</button>
+                <button class="filter-btn" data-filter="obfuscation">代码混淆</button>
+                <button class="filter-btn" data-filter="interaction">用户交互</button>
+                <button class="filter-btn" data-filter="dom">DOM/静态</button>
+                <button class="filter-btn" data-filter="decoy">误报测试</button>
+            </div>
+
             <div class="test-list">
-                <div class="test-card">
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
                     <h3>DevTool自动重定向</h3>
                     <p>打开开发者工具时自动重定向到其他页面</p>
                     <a href="test_case/by-location.html" class="test-link" target="_blank">开始测试</a>
                 </div>
-                
-                <div class="test-card">
+
+                <div class="test-card" data-category="form">
+                    <span class="test-tag">表单提交</span>
                     <h3>表单提交重定向</h3>
                     <p>提交表单时的重定向测试</p>
                     <a href="test_case/submit-form.html" class="test-link" target="_blank">开始测试</a>
                 </div>
-                
-                <div class="test-card">
+
+                <div class="test-card" data-category="form">
+                    <span class="test-tag">表单提交</span>
                     <h3>JS表单提交重定向</h3>
                     <p>使用JavaScript提交表单时的重定向测试</p>
                     <a href="test_case/submit-form-by-js.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>Meta刷新重定向</h3>
+                    <p>完全不含JS，由meta refresh标签在3秒后完成跳转</p>
+                    <a href="test_case/meta-refresh.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>document.write注入Meta刷新</h3>
+                    <p>运行时用document.write动态写入meta标签，静态源码中不可见</p>
+                    <a href="test_case/document-write-meta.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="timing">
+                    <span class="test-tag">时序控制</span>
+                    <h3>location.replace延迟重定向</h3>
+                    <p>延迟2秒后使用location.replace跳转，且不保留历史记录</p>
+                    <a href="test_case/location-replace.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="interaction">
+                    <span class="test-tag">用户交互</span>
+                    <h3>隐藏链接程序化点击</h3>
+                    <p>页面上没有可见入口，由JS主动点击隐藏的a标签完成跳转</p>
+                    <a href="test_case/anchor-click.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="interaction">
+                    <span class="test-tag">用户交互</span>
+                    <h3>鼠标移动触发重定向</h3>
+                    <p>首次移动鼠标时才触发跳转，页面加载后不立即跳转</p>
+                    <a href="test_case/mousemove-event.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>window.open自我跳转</h3>
+                    <p>使用window.open以_self打开目标地址，不走location赋值</p>
+                    <a href="test_case/window-open.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="dom">
+                    <span class="test-tag">DOM/静态</span>
+                    <h3>顶层窗口重定向</h3>
+                    <p>通过top.location跳出iframe，跨域失败时回退到当前窗口</p>
+                    <a href="test_case/top-location.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>字符编码拼接URL</h3>
+                    <p>目标地址以字符编码数字数组存放，运行时拼接还原</p>
+                    <a href="test_case/charcode-location.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>Base64 + eval混淆重定向</h3>
+                    <p>跳转语句被Base64编码，运行时解码后交给eval执行</p>
+                    <a href="test_case/eval-base64.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>字符串形式setTimeout</h3>
+                    <p>跳转语句以字符串形式传给setTimeout，被隐式当作代码执行</p>
+                    <a href="test_case/string-timeout.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="form">
+                    <span class="test-tag">表单提交</span>
+                    <h3>动态创建表单提交</h3>
+                    <p>页面上没有form标签，表单在运行时由JS创建并立即submit</p>
+                    <a href="test_case/dynamic-form.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="timing">
+                    <span class="test-tag">时序控制</span>
+                    <h3>多次链式重定向</h3>
+                    <p>先跳到中间页再跳到最终页，只分析当前页面得不到最终目标</p>
+                    <a href="test_case/chain-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>外部JS文件中的重定向</h3>
+                    <p>当前页面源码没有任何跳转逻辑，重定向代码位于独立JS文件</p>
+                    <a href="test_case/external-js.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>方括号动态属性访问</h3>
+                    <p>把location与href拆成多段字符串拼接后用方括号访问，规避关键字搜索</p>
+                    <a href="test_case/bracket-notation.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>new Function构造执行</h3>
+                    <p>跳转代码以字符串形式通过new Function构造并立即执行，绕过eval Hook</p>
+                    <a href="test_case/new-function.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>字符串分段拼接URL</h3>
+                    <p>目标地址被拆成多个片段存放在数组里，运行时拼接成完整地址</p>
+                    <a href="test_case/string-concat.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="timing">
+                    <span class="test-tag">时序控制</span>
+                    <h3>hashchange间接触发重定向</h3>
+                    <p>先修改hash，再由hashchange监听器完成真正的跳转，两段代码分离</p>
+                    <a href="test_case/hashchange-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>环境条件判断重定向</h3>
+                    <p>仅当浏览器语言为中文时才跳转，条件不成立时页面纹丝不动</p>
+                    <a href="test_case/conditional-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>headless 环境检测重定向</h3>
+                    <p>检测到navigator.webdriver等自动化特征时才跳转，人工浏览器不跳</p>
+                    <a href="test_case/headless-detect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>Referer条件重定向</h3>
+                    <p>仅当请求带有来源页时跳转，直接打开地址栏访问不跳</p>
+                    <a href="test_case/referrer-gate.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="detect">
+                    <span class="test-tag">环境检测</span>
+                    <h3>访问计数触发重定向</h3>
+                    <p>同一会话内第二次及以后访问才跳转，首次访问看不出任何异常</p>
+                    <a href="test_case/visit-counter.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>postMessage间接触发重定向</h3>
+                    <p>跳转挂在message事件回调里，由另一段代码发送消息间接引发</p>
+                    <a href="test_case/postmessage-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>MutationObserver触发重定向</h3>
+                    <p>由DOM变更间接引发跳转，触发源既不是定时器也不是事件</p>
+                    <a href="test_case/mutation-observer.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>requestAnimationFrame触发重定向</h3>
+                    <p>渲染若干帧后才跳转，后台标签页节流会让触发时机大幅漂移</p>
+                    <a href="test_case/raf-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>页面恢复（bfcache）时重定向</h3>
+                    <p>首次加载不跳，从往返缓存恢复页面（后退返回）时才触发跳转</p>
+                    <a href="test_case/bfcache-pageshow.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>长延迟重定向</h3>
+                    <p>15秒后才跳转，短时观察窗口很容易错过这次导航</p>
+                    <a href="test_case/long-delay.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>debugger反调试重定向</h3>
+                    <p>跳转前插入debugger语句，干扰断点与单步调试的节奏</p>
+                    <a href="test_case/debugger-guard.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>iframe子页跳转</h3>
+                    <p>只有iframe内部导航，地址栏不变，只看顶层页面会误判为没跳转</p>
+                    <a href="test_case/iframe-child-parent.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>iframe跳出到顶层</h3>
+                    <p>顶层页面源码无跳转，内嵌页面改写top.location带走整个标签页</p>
+                    <a href="test_case/iframe-escape-parent.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>URL参数控制跳转目标</h3>
+                    <p>目标由url参数决定，源码中没有固定目标，是开放重定向的教学雏形</p>
+                    <a href="test_case/url-param-redirect.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>Fragment中携带跳转目标</h3>
+                    <p>目标藏在#片段中，网络请求里不可见，需读取location.hash还原</p>
+                    <a href="test_case/hash-target.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>多级Base64嵌套解码</h3>
+                    <p>目标经过两层Base64，只解一次得到的是另一段Base64，容易误判</p>
+                    <a href="test_case/nested-base64.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>十六进制转义字符串</h3>
+                    <p>目标以\\xNN转义书写，明文搜索无法命中，需还原转义序列</p>
+                    <a href="test_case/hex-escape.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>Unicode转义字符串</h3>
+                    <p>目标以\\uNNNN转义书写，与十六进制转义形式不同但目的相同</p>
+                    <a href="test_case/unicode-escape.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>XOR编码还原目标地址</h3>
+                    <p>目标与密钥逐字符XOR后存成数字数组，需从解码函数反推密钥</p>
+                    <a href="test_case/xor-decode.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>动态加载外部脚本重定向</h3>
+                    <p>script地址由运行时拼接，静态HTML里看不到这个脚本的引用</p>
+                    <a href="test_case/dynamic-script-load.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="obfuscation">
+                    <span class="test-tag">代码混淆</span>
+                    <h3>同源脚本边界外的重定向</h3>
+                    <p>页面只暴露全局钩子，调度与跳转都在共享外部脚本中，需跨文件追踪</p>
+                    <a href="test_case/external-js-boundary.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="interaction">
+                    <span class="test-tag">用户交互</span>
+                    <h3>失焦事件触发重定向</h3>
+                    <p>窗口失去焦点（切换窗口/标签页）时才触发跳转</p>
+                    <a href="test_case/blur-event.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>资源加载完成触发重定向</h3>
+                    <p>图片load回调触发后才跳转，触发时机与资源加载绑定</p>
+                    <a href="test_case/image-onload.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="runtime">
+                    <span class="test-tag">时机/异步</span>
+                    <h3>requestIdleCallback空闲时重定向</h3>
+                    <p>跳转安排在浏览器空闲时段，主线程繁忙时会被延后</p>
+                    <a href="test_case/idle-callback.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="frame">
+                    <span class="test-tag">框架/上下文</span>
+                    <h3>base href改变相对路径解析</h3>
+                    <p>代码写的是redirected.html，因base标签实际跳到sub/目录下</p>
+                    <a href="test_case/base-href.html" class="test-link" target="_blank">开始测试</a>
+                </div>
+
+                <div class="test-card" data-category="decoy">
+                    <span class="test-tag">误报测试</span>
+                    <h3>诱饵：不会发生的跳转</h3>
+                    <p>页面含5处死代码跳转但永不执行，用于检验工具是否误报</p>
+                    <a href="test_case/decoy-redirect.html" class="test-link" target="_blank">开始测试</a>
                 </div>
             </div>
         </div>

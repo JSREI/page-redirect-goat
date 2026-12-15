@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document.write 注入 Meta 刷新</title>
+</head>
+<body>
+
+<h1>document.write 注入 Meta 刷新</h1>
+<p>本页面在运行时通过 document.write 动态写入 meta 刷新标签，2 秒后完成跳转。</p>
+<p>在静态源码中看不到 meta 标签，需要跟踪 document.write 的调用。</p>
+
+<script type="text/javascript">
+    // 用例：document.write 注入 Meta 刷新
+    // 说明：跳转不在初始 HTML 中，而是由 JS 动态写入 meta 标签。
+    // 逆向提示：定位 document.write 的参数，或观察 DOM 中新增的 meta 节点。
+    document.write('<meta http-equiv="refresh" content="2;url=redirected.html?case=document-write-meta">');
+</script>
+</body>
+</html>
